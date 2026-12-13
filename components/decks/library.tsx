@@ -3,34 +3,22 @@
 import Link from "next/link"
 
 import { decks } from "@/components/decks/decks"
+import { Mark } from "@/components/decks/mark"
 import { SlideCanvas } from "@/components/decks/slide-canvas"
-import { ThemeButton } from "@/components/decks/theme-button"
+import { useThemeKey } from "@/components/decks/use-deck-theme"
 
-function formatDate(iso: string) {
-  return new Date(`${iso}T00:00:00`).toLocaleDateString("en-US", {
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-  })
-}
-
-// The front page: every deck as a card with its cover slide, like a slides
-// app's file list. A card opens the deck on its first slide.
+// The front page: every deck as its cover slide, the way a slides app lists
+// files. The header and the grid share one column, so the mark sits on the
+// same edge as the first cover.
 export function DeckLibrary() {
+  useThemeKey()
   return (
-    <div className="min-h-dvh bg-background-100">
-      <header className="flex h-14 items-center gap-3 border-b border-gray-alpha-400 px-5">
-        <h1 className="text-label-16 text-gray-1000">
-          <strong>Decks</strong>
-        </h1>
-        <span className="text-label-13 text-gray-900">
-          {decks.length} presentations
-        </span>
-        <div className="ms-auto">
-          <ThemeButton />
-        </div>
+    <div className="mx-auto flex min-h-dvh w-full max-w-5xl flex-col px-6">
+      <header className="flex h-16 items-center gap-2.5">
+        <Mark className="size-7" />
+        <h1 className="text-label-16 text-gray-1000">Decks</h1>
       </header>
-      <main className="mx-auto w-full max-w-6xl px-5 py-10">
+      <main className="pt-6 pb-16">
         <ul className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
           {decks.map((deck) => {
             const Cover = deck.slides[0].Slide
@@ -48,15 +36,12 @@ export function DeckLibrary() {
                       <Cover />
                     </SlideCanvas>
                   </div>
-                  <div className="flex flex-col gap-1">
-                    <h2 className="text-label-16 text-gray-1000">
+                  <div className="flex flex-col gap-0.5">
+                    <h2 className="text-label-14 text-gray-1000">
                       {deck.title}
                     </h2>
                     <p className="text-label-13 text-gray-900">
-                      {deck.author} · {deck.event}
-                    </p>
-                    <p className="text-label-13 text-gray-900">
-                      {deck.slides.length} slides · {formatDate(deck.date)}
+                      {deck.author} · {deck.slides.length} slides
                     </p>
                   </div>
                 </Link>

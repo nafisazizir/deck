@@ -19,8 +19,9 @@ function apply(theme: DeckTheme) {
 
 // ziiz's dark ramp is the .dark class on <html>. The choice is kept in
 // localStorage; the inline script in app/layout.tsx applies it before first
-// paint, and this hook keeps the class in step when the reader flips it.
-export function useDeckTheme() {
+// paint, and this hook flips it when the reader presses T. There is no
+// on-screen control: every page calls this once, so T works everywhere.
+export function useThemeKey() {
   const theme = React.useSyncExternalStore(
     (cb) => {
       listeners.add(cb)
@@ -34,10 +35,19 @@ export function useDeckTheme() {
     apply(theme)
   }, [theme])
 
-  const setTheme = React.useCallback((next: DeckTheme) => {
-    localStorage.setItem(KEY, next)
-    listeners.forEach((l) => l())
+  React.useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.metaKey || e.ctrlKey || e.altKey || e.key.toLowerCase() !== "t")
+        return
+      if (
+        e.target instanceof HTMLElement &&
+        e.target.closest("input,textarea,[contenteditable]")
+      )
+        return
+      localStorage.setItem(KEY, read() === "dark" ? "light" : "dark")
+      listeners.forEach((l) => l())
+    }
+    window.addEventListener("keydown", onKey)
+    return () => window.removeEventListener("keydown", onKey)
   }, [])
-
-  return [theme, setTheme] as const
 }
