@@ -3,8 +3,6 @@
 import * as React from "react"
 import Link from "next/link"
 import {
-  IconChevronLeft,
-  IconChevronRight,
   IconNotes,
   IconPlayerPlayFilled,
   IconPresentation,
@@ -165,33 +163,6 @@ export function DeckViewer({ slug }: { slug: string }) {
             <FitStage
               className="flex-1 p-6 md:p-8"
               frameClassName="overflow-hidden rounded-lg border border-gray-alpha-400"
-              caption={
-                <nav
-                  aria-label="Slide navigation"
-                  className="flex items-center gap-1 pt-3"
-                >
-                  <IconButton
-                    label="Previous slide"
-                    shortcut="←"
-                    disabled={index === 0}
-                    onClick={() => go(index - 1)}
-                  >
-                    <IconChevronLeft />
-                  </IconButton>
-                  <span className="px-1 text-label-13-mono text-gray-900 tabular-nums">
-                    <span className="text-gray-1000">{index + 1}</span> /{" "}
-                    {total}
-                  </span>
-                  <IconButton
-                    label="Next slide"
-                    shortcut="→"
-                    disabled={index === total - 1}
-                    onClick={() => go(index + 1)}
-                  >
-                    <IconChevronRight />
-                  </IconButton>
-                </nav>
-              }
             >
               <slide.Slide />
             </FitStage>
