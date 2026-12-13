@@ -12,6 +12,7 @@ import { Button } from "@/components/ui/button"
 import { ScrollArea } from "@/components/ui/scroll-area"
 import { Toggle } from "@/components/ui/toggle"
 import { getDeck } from "@/components/decks/decks"
+import { EdgeFade } from "@/components/decks/edge-fade"
 import { FitStage } from "@/components/decks/fit-stage"
 import { Hint, IconButton } from "@/components/decks/icon-button"
 import { Mark } from "@/components/decks/mark"
@@ -109,7 +110,14 @@ export function DeckViewer({ slug }: { slug: string }) {
       </header>
 
       <div className="flex min-h-0 flex-1 flex-col-reverse md:flex-row">
-        <ScrollArea className="shrink-0 border-gray-alpha-400 max-md:border-t md:w-56 md:border-e">
+        {/* The scrollbar shows only while the pointer is over the strip or
+            it is scrolling, and each end frosts over while there is more to
+            scroll that way; Base UI marks all four on the root and bar. */}
+        <ScrollArea className="group/strip shrink-0 border-gray-alpha-400 **:data-[slot=scroll-area-scrollbar]:opacity-0 **:data-[slot=scroll-area-scrollbar]:transition-opacity **:data-[slot=scroll-area-scrollbar]:duration-200 **:data-[slot=scroll-area-scrollbar]:data-hovering:opacity-100 **:data-[slot=scroll-area-scrollbar]:data-scrolling:opacity-100 max-md:border-t md:w-56 md:border-e md:**:data-[slot=scroll-area-viewport]:scroll-py-12">
+          <EdgeFade
+            side="top"
+            className="hidden opacity-0 transition-opacity duration-200 group-data-overflow-y-start/strip:opacity-100 md:block"
+          />
           <ol
             ref={stripRef}
             aria-label="Slides"
@@ -156,6 +164,10 @@ export function DeckViewer({ slug }: { slug: string }) {
               )
             })}
           </ol>
+          <EdgeFade
+            side="bottom"
+            className="hidden opacity-0 transition-opacity duration-200 group-data-overflow-y-end/strip:opacity-100 md:block"
+          />
         </ScrollArea>
 
         <main className="flex min-h-0 min-w-0 flex-1 flex-col">
