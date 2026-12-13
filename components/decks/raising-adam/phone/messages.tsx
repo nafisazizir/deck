@@ -10,7 +10,7 @@ import {
   Plus,
   VideoFill,
 } from "@/components/decks/raising-adam/phone/icons"
-import { VISIBLE } from "@/components/decks/raising-adam/phone/iphone"
+import { SCREEN, VISIBLE } from "@/components/decks/raising-adam/phone/iphone"
 
 type From = "me" | "adam"
 
@@ -116,6 +116,10 @@ export function Messages({
       <div
         className="pointer-events-none absolute inset-x-0 top-0 h-[190px]"
         style={{
+          // Rounded like the screen: a backdrop blur is drawn to its own
+          // border box, and square corners would show past the screen's.
+          borderTopLeftRadius: SCREEN.radius,
+          borderTopRightRadius: SCREEN.radius,
           backdropFilter: "blur(14px)",
           WebkitBackdropFilter: "blur(14px)",
           maskImage: "linear-gradient(180deg, #000 55%, transparent 100%)",

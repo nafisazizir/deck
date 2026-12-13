@@ -1,6 +1,17 @@
 import * as React from "react"
 import {
+  IconBarbell,
   IconBellOff,
+  IconBox,
+  IconFileText,
+  IconHeartbeat,
+  IconRun,
+  IconWebhook,
+  IconMessageCircle,
+  IconMicrophone,
+  IconPlug,
+  IconSignature,
+  IconTerminal2,
   IconDeviceDesktop,
   IconEye,
   IconGitPullRequest,
@@ -17,13 +28,11 @@ import { cn } from "@/lib/utils"
 import {
   Centered,
   Frame,
-  Index,
   Node,
   Panel,
   Statement,
   Sweep,
   Title,
-  Wire,
 } from "@/components/decks/raising-adam/parts"
 import {
   AdamDebrief,
@@ -97,15 +106,16 @@ export function Adam() {
   return (
     <Frame first="Adam is my personal agent." second="He lives in iMessage.">
       <div className="mt-12 flex flex-1 gap-3">
-        {TRAITS.map(([name, sub, Icon], i) => (
+        {TRAITS.map(([name, sub, Icon]) => (
           <Panel key={name} className="flex-1 justify-between">
-            <div className="flex items-center justify-between">
-              <Index n={i + 1} />
-              <Icon className="size-6 text-gray-900" />
-            </div>
+            <Icon className="size-8 text-gray-900" />
             <div className="flex flex-col gap-2">
               <span className="text-heading-32">{name}</span>
-              <span className="text-copy-20 text-gray-900">{sub}</span>
+              {/* Two lines tall either way (copy-20 sets 36px lines), so the
+                  titles line up whether a caption wraps or not. */}
+              <span className="h-[4.5rem] text-copy-20 text-gray-900">
+                {sub}
+              </span>
             </div>
           </Panel>
         ))}
@@ -137,13 +147,18 @@ export function Agenda() {
   )
 }
 
-const SHAPES = [
-  ["A plug", "An MCP server for my workout apps"],
-  ["A headless agent", "Woken by webhooks, writing to Notion"],
-  ["A name", "Moved onto eve and became Adam"],
-  ["A text thread", "Lives in iMessage, wakes on anything"],
-  ["A voice", "Picks up the phone, helps fix himself"],
-]
+const SHAPES: [string, string, React.ComponentType<{ className?: string }>][] =
+  [
+    ["A plug", "An MCP server for my workout apps", IconPlug],
+    ["A headless agent", "Woken by webhooks, writing to Notion", IconTerminal2],
+    ["A name", "Moved onto eve and became Adam", IconSignature],
+    [
+      "A text thread",
+      "Lives in iMessage, wakes on anything",
+      IconMessageCircle,
+    ],
+    ["A voice", "Picks up the phone, helps fix himself", IconMicrophone],
+  ]
 
 export function Grew() {
   return (
@@ -152,7 +167,7 @@ export function Grew() {
       second="Every shape taught me something."
     >
       <div className="mt-auto flex items-end gap-3">
-        {SHAPES.map(([name, body], i) => {
+        {SHAPES.map(([name, body, Icon], i) => {
           const now = i === SHAPES.length - 1
           return (
             <Panel
@@ -161,7 +176,12 @@ export function Grew() {
               className="flex-1 justify-between"
               style={{ height: 184 + i * 64 }}
             >
-              <Index n={i + 1} solid={now} />
+              <Icon
+                className={cn(
+                  "size-8",
+                  now ? "text-gray-500" : "text-gray-900"
+                )}
+              />
               <div className="flex flex-col gap-2">
                 <span className="text-heading-24">{name}</span>
                 <span
@@ -181,50 +201,34 @@ export function Grew() {
   )
 }
 
-const APPS = ["Garmin", "Strava", "Hevy"]
+const APPS: [string, string, React.ComponentType<{ className?: string }>][] = [
+  ["Garmin", "Sleep, HRV and recovery", IconHeartbeat],
+  ["Strava", "Runs and rides", IconRun],
+  ["Hevy", "Every lift", IconBarbell],
+]
 
+// Three apps that each know part of the story, joined underneath by one
+// inverted bar: the plug any agent can read all three through.
 export function FewerApps() {
-  // Three apps fan into one plug, and the plug out to any agent. The SVG
-  // shares the diagram's 760×200 box: app nodes end at x 200 (centres y 28,
-  // 100, 172), the plug spans x 280–520, the agent starts at x 600.
   return (
     <Frame first="I wanted fewer apps," second="not another one.">
-      <div className="mt-auto flex items-end justify-between">
-        <p className="w-[22rem] text-copy-24 text-gray-900">
-          Is my 5k slower because{" "}
-          <span className="text-gray-1000">I&apos;m getting worse,</span> or
-          because I slept four hours?
-        </p>
-        <div className="relative h-[200px] w-[760px]">
-          <svg
-            aria-hidden
-            viewBox="0 0 760 200"
-            className="absolute inset-0 size-full stroke-gray-alpha-500"
-            fill="none"
-          >
-            {[28, 100, 172].map((y) => (
-              <path key={y} d={`M200 ${y}C240 ${y} 240 100 280 100`} />
-            ))}
-            <path d="M520 100h80" />
-          </svg>
-          <div className="absolute start-0 top-0 flex w-[200px] flex-col gap-4">
-            {APPS.map((a) => (
-              <Node key={a} className="h-14">
-                {a}
-              </Node>
-            ))}
-          </div>
-          <Node
-            solid
-            className="absolute start-[280px] top-16 h-[72px] w-[240px] justify-center"
-          >
-            One MCP server
-          </Node>
-          <Node className="absolute start-[600px] top-16 h-[72px] w-[160px] justify-center">
-            Any agent
-          </Node>
-        </div>
+      <div className="mt-12 grid flex-1 grid-cols-3 gap-3">
+        {APPS.map(([name, holds, Icon]) => (
+          <Panel key={name} className="justify-between">
+            <Icon className="size-8 text-gray-900" />
+            <div className="flex flex-col gap-2">
+              <span className="text-heading-32">{name}</span>
+              <span className="text-copy-20 text-gray-900">{holds}</span>
+            </div>
+          </Panel>
+        ))}
       </div>
+      <Panel solid className="mt-3 h-24 flex-row items-center justify-between">
+        <span className="text-heading-32">One MCP server</span>
+        <span className="text-copy-20 text-gray-500">
+          Any agent can read all three together
+        </span>
+      </Panel>
     </Frame>
   )
 }
@@ -239,29 +243,54 @@ export function PlugIn() {
   )
 }
 
-const PIPELINE = ["Workout ends", "Webhook", "Sandbox", "Headless agent"]
+const PIPELINE: [string, React.ComponentType<{ className?: string }>][] = [
+  ["A workout ends", IconRun],
+  ["A webhook fires", IconWebhook],
+  ["A sandbox spins up", IconBox],
+  ["A headless agent analyses it", IconTerminal2],
+]
 
+// The same split as the phone slides: the lesson on the left, and on the
+// right the pipeline as a list that ends at the page nobody opened.
 export function Unread() {
   return (
-    <Frame first="The analysis was good." second="I never read it.">
-      <div className="mt-auto flex items-center">
-        {PIPELINE.map((p) => (
-          <React.Fragment key={p}>
-            <Node className="h-16 flex-1 justify-center">{p}</Node>
-            <Wire />
-          </React.Fragment>
-        ))}
-        <Node className="h-16 flex-1 justify-center border-dashed text-gray-900">
-          A Notion page
-        </Node>
-      </div>
-      <Panel solid className="mt-12 h-40 justify-center">
-        <p className="text-heading-32">
-          The tool should follow how I already live.
-        </p>
-        <p className="mt-2 text-copy-20 text-gray-500">
+    <Frame className="flex-row gap-12">
+      <div className="flex flex-1 flex-col">
+        <Title first="The analysis was good." second="I never read it." />
+        <p className="mt-auto text-heading-32 text-gray-900">
+          <span className="text-gray-1000">
+            The tool should follow how I already live.
+          </span>{" "}
           And I already text all day.
         </p>
+      </div>
+      {/* Five even rows fill the panel; the last one, where the work
+          ended up, sits in grey. */}
+      <Panel className="w-[34rem] shrink-0 self-stretch p-0">
+        {[...PIPELINE, ["A Notion page, unread", IconFileText] as const].map(
+          ([step, Icon], i) => {
+            const last = i === PIPELINE.length
+            return (
+              <div
+                key={step}
+                className={cn(
+                  "flex flex-1 items-center gap-5 px-8",
+                  !last && "border-b border-gray-alpha-400"
+                )}
+              >
+                <Icon className="size-7 shrink-0 text-gray-900" />
+                <span
+                  className={cn(
+                    "text-heading-24",
+                    last ? "text-gray-900" : "text-gray-1000"
+                  )}
+                >
+                  {step}
+                </span>
+              </div>
+            )
+          }
+        )}
       </Panel>
     </Frame>
   )
@@ -277,65 +306,217 @@ export function Workarounds() {
   )
 }
 
-const EVE = [
-  [
-    "Durable by default",
-    "Every turn is a workflow. A crash or a deploy picks up where it stopped.",
-  ],
-  [
-    "A thread is a session",
-    "Each iMessage thread is one long session, compacted for me. No database of my own.",
-  ],
-  [
-    "One stack",
-    "Workflow SDK, Sandbox and AI Gateway, all on Vercel. It costs me almost nothing to run.",
-  ],
+// eve's wordmark from eve.dev, split into its six bars so each can wipe in.
+// Order: the first e top to bottom, the slash of the v, then the last e.
+const EVE_BARS = [
+  "M75.52 8.47H0V0h75.52z",
+  "M38.66 30.55H0v-8.47h38.66z",
+  "M45.87 52.98H0V44.5h45.87z",
+  "M169 8.47h-51.39L81.73 53H70.36L113 0H169z",
+  "M169 30.55h-38.66v-8.47H169z",
+  "M169 44.51v8.47h-45.87V44.5z",
 ]
 
+function EveMark({ className }: { className?: string }) {
+  return (
+    <svg
+      role="img"
+      aria-label="eve"
+      viewBox="0 0 169 53"
+      className={cn("fill-gray-1000", className)}
+    >
+      {EVE_BARS.map((d, i) => (
+        <path
+          key={d}
+          d={d}
+          className="eve-bar"
+          style={{ animationDelay: `${200 + i * 90}ms` }}
+        />
+      ))}
+    </svg>
+  )
+}
+
+// eve.dev's own lockup: the Vercel triangle, a grey slash, the eve
+// wordmark. Geist's slash glyph and the site's proportions, at 4x.
+function EveLockup() {
+  return (
+    <div className="flex items-center gap-8">
+      <svg
+        aria-label="Vercel"
+        role="img"
+        viewBox="0 0 115 100"
+        className="h-24 w-auto fill-gray-1000"
+      >
+        <path d="M57.5 0 115 100H0z" />
+      </svg>
+      <svg aria-hidden viewBox="0 0 16 16" className="size-28 fill-gray-500">
+        <path d="m4.02 15.4.3-.7 6-14 .29-.68 1.37.59-.3.69-6 14-.29.68z" />
+      </svg>
+      <EveMark className="h-24 w-auto" />
+    </div>
+  )
+}
+
+// Centred like a title card: the lockup, one line, the one command.
 export function Eve() {
   return (
+    <div className="flex size-full flex-col items-center justify-center bg-background-100 p-10 text-center">
+      <EveLockup />
+      <p className="mt-14 text-heading-40 text-gray-900">
+        A TypeScript framework for agents.
+      </p>
+      <span className="mt-10 flex h-14 items-center gap-3 rounded-full border border-gray-alpha-400 px-6 text-label-16-mono text-gray-1000">
+        <span className="text-gray-900">$</span>
+        npx eve@latest init my-agent
+      </span>
+    </div>
+  )
+}
+
+// What the framework handles, so Adam's repo is only Adam.
+const SHIP = [
+  ["Durability", "Crashes, redeploys and week-long waits resume"],
+  ["Channels", "iMessage, email, calendar and calls come in one way"],
+  ["Models", "Switching is one line"],
+  ["Connections", "riz-mcp, Notion, and helpers with their own context"],
+  ["Sandboxes", "Somewhere safe to run code, per session"],
+]
+
+export function Vercel() {
+  return (
     <Frame
-      first="Built on eve,"
-      second="a TypeScript framework for durable agents."
+      first="What I didn't have to build."
+      second="The framework handles it."
     >
-      <div className="mt-12 flex flex-1 gap-3">
-        {EVE.map(([name, body], i) => (
-          <Panel key={name} className="flex-1 justify-between">
-            <Index n={i + 1} />
-            <div className="flex flex-col gap-2">
-              <span className="text-heading-32">{name}</span>
-              <span className="text-copy-20 text-gray-900">{body}</span>
-            </div>
-          </Panel>
+      <div className="mt-auto border-t border-gray-alpha-400">
+        {SHIP.map(([feature, use]) => (
+          <div
+            key={feature}
+            className="flex h-[4.5rem] items-center border-b border-gray-alpha-400"
+          >
+            <span className="w-[22rem] text-heading-24 text-gray-1000">
+              {feature}
+            </span>
+            <span className="text-copy-24 text-gray-900">{use}</span>
+          </div>
         ))}
       </div>
     </Frame>
   )
 }
 
-const FILES = [
-  ["Instructions", "Who he is and how he texts"],
-  ["Tools", "What he can do, one file each"],
-  ["Channels", "Where messages come in and go out"],
-  ["Schedules", "When he wakes up on his own"],
-  ["Subagents", "Helpers with a context of their own"],
+// Adam's real agent folder, trimmed, as an editor's file tree. Depth sets
+// the indent; the open file is the one with `open`.
+const TREE: { name: string; depth: number; open?: boolean }[] = [
+  { name: "instructions.md", depth: 0 },
+  { name: "agent.ts", depth: 0 },
+  { name: "channels/", depth: 0 },
+  { name: "photon.ts", depth: 1 },
+  { name: "calls.ts", depth: 1 },
+  { name: "reminders.ts", depth: 1 },
+  { name: "tools/", depth: 0 },
+  { name: "schedule_reminder.ts", depth: 1 },
+  { name: "stay_silent.ts", depth: 1, open: true },
+  { name: "schedules/", depth: 0 },
+  { name: "briefing.ts", depth: 1 },
+  { name: "subagents/", depth: 0 },
+  { name: "coach/", depth: 1 },
 ]
+
+// tools/stay_silent.ts from the adam repo, its description shortened.
+// Monochrome highlighting: keywords and names full contrast, the rest grey.
+const CODE: React.ReactNode[] = [
+  <>
+    <K>import</K> {"{ defineTool }"} <K>from</K> <S>&quot;eve/tools&quot;</S>
+  </>,
+  <>
+    <K>import</K> {"{ z }"} <K>from</K> <S>&quot;zod&quot;</S>
+  </>,
+  "",
+  <>
+    <K>export default</K> defineTool({"{"}
+  </>,
+  <>
+    {"  "}description: <S>&quot;Send nothing this turn.&quot;</S>,
+  </>,
+  <>
+    {"  "}endsTurn: <K>true</K>,
+  </>,
+  <>
+    {"  "}inputSchema: z.object({"{}"}),
+  </>,
+  <>
+    {"  "}
+    <K>async</K> execute() {"{"}
+  </>,
+  <>
+    {"    "}
+    <K>return</K> {"{ silent: "}
+    <K>true</K>
+    {" }"}
+  </>,
+  <>{"  },"}</>,
+  <>{"})"}</>,
+]
+
+function K({ children }: { children: React.ReactNode }) {
+  return <span className="text-gray-1000">{children}</span>
+}
+
+function S({ children }: { children: React.ReactNode }) {
+  return <span className="text-gray-700">{children}</span>
+}
 
 export function Folder() {
   return (
     <Frame first="An agent is a folder." second="Every capability is a file.">
-      <div className="mt-auto border-t border-gray-alpha-400">
-        {FILES.map(([kind, body]) => (
-          <div
-            key={kind}
-            className="flex h-[4.5rem] items-center border-b border-gray-alpha-400"
-          >
-            <span className="w-[22rem] text-heading-24 text-gray-1000">
-              {kind}
-            </span>
-            <span className="text-copy-24 text-gray-900">{body}</span>
+      {/* An editor window that stays dark in both themes, like a code
+          panel: the .dark subtree flips the ramp underneath it. */}
+      <div className="dark mt-10 flex flex-1 overflow-hidden rounded-lg border border-gray-alpha-400 bg-background-100">
+        <div className="flex w-[22rem] shrink-0 flex-col border-e border-gray-alpha-400">
+          <div className="flex h-14 shrink-0 items-center border-b border-gray-alpha-400 px-6 text-label-18 text-gray-1000">
+            agent/
           </div>
-        ))}
+          <ul className="flex flex-col py-3">
+            {TREE.map((f) => (
+              <li
+                key={f.name}
+                style={{ paddingInlineStart: 24 + f.depth * 20 }}
+                className={cn(
+                  "mx-3 flex h-[1.875rem] items-center rounded-md text-label-16",
+                  f.open
+                    ? "bg-gray-alpha-200 text-gray-1000"
+                    : f.name.endsWith("/")
+                      ? "text-gray-1000"
+                      : "text-gray-900"
+                )}
+              >
+                {f.name}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="flex min-w-0 flex-1 flex-col">
+          <div className="flex h-14 shrink-0 items-center justify-between border-b border-gray-alpha-400 px-6">
+            <span className="text-label-18 text-gray-1000">
+              tools/stay_silent.ts
+            </span>
+            <span className="text-label-16 text-gray-900">
+              The file name is the tool&apos;s name
+            </span>
+          </div>
+          <ol className="flex flex-col gap-2 py-6 text-label-16-mono whitespace-pre text-gray-900">
+            {CODE.map((line, i) => (
+              <li key={i} className="flex">
+                <span className="w-16 shrink-0 pe-6 text-end text-gray-700 tabular-nums">
+                  {i + 1}
+                </span>
+                <span>{line}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
       </div>
     </Frame>
   )

@@ -100,11 +100,21 @@ So I stopped. I pay for tokens now, with a fixed monthly budget for anything AI.
     },
     {
       id: "eve",
-      title: "Built on eve",
-      notes: `Now the JS part. Vercel released eve at Ship London this year: a TypeScript framework for durable backend agents. I watched it that night and moved over. The framework was called eve, so the agent was always going to be Adam.
+      title: "A TypeScript framework for agents",
+      notes: `Now the JS part. Adam runs on eve, a TypeScript framework for durable agents that Vercel open-sourced this year. Think Next.js, but for agents: you write files in a folder, and the framework turns them into something that runs. I moved him over the night it came out, and the agent was always going to be called Adam.
 
-Three reasons it fit. Durable by default: every turn runs as a workflow on the Workflow SDK, so a crash or a redeploy resumes instead of starting over. Sessions: each iMessage thread is one durable session, and eve compacts it when it gets long, so I never wrote a conversation store. And one stack: Sandbox for running code, AI Gateway for models, Workflow for durability, all on Vercel, where every agent I'd built already lived. It costs me close to nothing.`,
+Starting is one command: it makes a project with an agent folder and opens a chat in your terminal. npm run dev to keep talking to it while you edit, and deploy when you're happy.`,
       Slide: S.Eve,
+    },
+    {
+      id: "vercel",
+      title: "What I didn't have to build",
+      notes: `The reason it fits a side project: the boring hard parts aren't mine.
+
+Every step is checkpointed, so a crash, a redeploy or a reminder three weeks out just resumes. Channels are built in, so iMessage, email, calendar and phone calls all arrive the same way. Switching models is one line. Connections cover riz-mcp and Notion, and helpers like the coach and the researcher get their own context. And code runs in a sandbox per session.
+
+It all runs on Vercel, where my other agents already lived, and it costs me close to nothing. If asked: it can be self-hosted too.`,
+      Slide: S.Vercel,
     },
     {
       id: "folder",

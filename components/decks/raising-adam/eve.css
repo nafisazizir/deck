@@ -1,0 +1,18 @@
+/* The eve wordmark draws itself in: each bar of the three letters wipes in
+   from its left edge, one after another. It plays whenever the slide mounts
+   and rests on the finished mark. */
+.eve-bar {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: eve-bar 520ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes eve-bar {
+  from {
+    transform: scaleX(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .eve-bar {
+    animation: none;
+  }
+}

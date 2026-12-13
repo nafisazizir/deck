@@ -96,6 +96,11 @@ export function IPhone({
           width: SCREEN.w,
           height: SCREEN.h,
           borderRadius: SCREEN.radius,
+          // A no-op filter makes the screen a backdrop root, so the glass
+          // blurs inside it sample only the screen. Without it, Chrome draws
+          // them wrongly under a squircle clip, such as the deck's slide
+          // frame: unmasked, unclipped and smudged.
+          filter: "opacity(1)",
         }}
       >
         <div className="absolute inset-0">{children}</div>

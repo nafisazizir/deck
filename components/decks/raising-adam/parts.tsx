@@ -148,20 +148,6 @@ export function Panel({
   )
 }
 
-// A panel's two-digit index, top-left.
-export function Index({ n, solid }: { n: number; solid?: boolean }) {
-  return (
-    <span
-      className={cn(
-        "text-label-20 tabular-nums",
-        solid ? "text-gray-500" : "text-gray-900"
-      )}
-    >
-      {String(n).padStart(2, "0")}
-    </span>
-  )
-}
-
 // A diagram box: hairline on the page, or inverted when `solid`.
 export function Node({
   children,
@@ -184,15 +170,5 @@ export function Node({
     >
       {children}
     </div>
-  )
-}
-
-// A horizontal connector between flex items.
-export function Wire({ className }: { className?: string }) {
-  return (
-    <span
-      aria-hidden
-      className={cn("h-px w-8 shrink-0 bg-gray-alpha-500", className)}
-    />
   )
 }
