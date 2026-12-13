@@ -27,9 +27,11 @@ import { cn } from "@/lib/utils"
 // opens a second window with notes, the next slide and a timer, kept on the
 // same slide as this one.
 //
-// Alignment: the header and filmstrip inset 16px, so the mark and the slide
-// numbers share one left edge, and the solid Present button closes the same
-// 16px on the right.
+// Layout: no hairlines. The page is background-100, and the slide and its
+// notes sit on two rounded gray-100 panels, 8px apart. Everything else
+// keeps a 16px inset: the mark and the slide numbers share the left edge, the
+// Present button and the panels the right, and the first thumbnail starts on
+// the panel's top edge.
 export function DeckViewer({ slug }: { slug: string }) {
   const deck = getDeck(slug)!
   const total = deck.slides.length
@@ -67,7 +69,7 @@ export function DeckViewer({ slug }: { slug: string }) {
 
   return (
     <div className="flex h-dvh flex-col bg-background-100">
-      <header className="flex h-12 shrink-0 items-center gap-3 border-b border-gray-alpha-400 px-4">
+      <header className="flex h-12 shrink-0 items-center gap-3 px-4">
         <Link
           href="/"
           aria-label="All decks"
@@ -113,7 +115,7 @@ export function DeckViewer({ slug }: { slug: string }) {
         {/* The scrollbar shows only while the pointer is over the strip or
             it is scrolling, and each end frosts over while there is more to
             scroll that way; Base UI marks all four on the root and bar. */}
-        <ScrollArea className="group/strip shrink-0 border-gray-alpha-400 **:data-[slot=scroll-area-scrollbar]:opacity-0 **:data-[slot=scroll-area-scrollbar]:transition-opacity **:data-[slot=scroll-area-scrollbar]:duration-200 **:data-[slot=scroll-area-scrollbar]:data-hovering:opacity-100 **:data-[slot=scroll-area-scrollbar]:data-scrolling:opacity-100 max-md:border-t md:w-56 md:border-e md:**:data-[slot=scroll-area-viewport]:scroll-py-12">
+        <ScrollArea className="group/strip shrink-0 **:data-[slot=scroll-area-scrollbar]:opacity-0 **:data-[slot=scroll-area-scrollbar]:transition-opacity **:data-[slot=scroll-area-scrollbar]:duration-200 **:data-[slot=scroll-area-scrollbar]:data-hovering:opacity-100 **:data-[slot=scroll-area-scrollbar]:data-scrolling:opacity-100 md:w-56 md:**:data-[slot=scroll-area-viewport]:scroll-py-12">
           <EdgeFade
             side="top"
             className="hidden opacity-0 transition-opacity duration-200 group-data-overflow-y-start/strip:opacity-100 md:block"
@@ -121,7 +123,7 @@ export function DeckViewer({ slug }: { slug: string }) {
           <ol
             ref={stripRef}
             aria-label="Slides"
-            className="flex gap-4 p-4 md:flex-col"
+            className="flex gap-4 p-4 md:flex-col md:pt-0"
           >
             {deck.slides.map((s, i) => {
               const Thumb = s.Slide
@@ -170,8 +172,8 @@ export function DeckViewer({ slug }: { slug: string }) {
           />
         </ScrollArea>
 
-        <main className="flex min-h-0 min-w-0 flex-1 flex-col">
-          <div className="flex min-h-0 flex-1 flex-col bg-background-200">
+        <main className="flex min-h-0 min-w-0 flex-1 flex-col gap-2 px-4 md:ps-0 md:pb-4">
+          <div className="flex min-h-0 flex-1 flex-col rounded-xl bg-gray-100">
             <FitStage
               className="flex-1 p-6 md:p-8"
               frameClassName="overflow-hidden rounded-lg border border-gray-alpha-400"
@@ -182,7 +184,7 @@ export function DeckViewer({ slug }: { slug: string }) {
           {notesOpen && (
             <section
               aria-label="Speaker notes"
-              className="h-36 shrink-0 overflow-auto border-t border-gray-alpha-400 px-4 py-3"
+              className="h-36 shrink-0 overflow-auto rounded-xl bg-gray-100 px-4 py-3"
             >
               <h2 className="text-label-12 text-gray-900">Notes</h2>
               <p className="mt-1.5 max-w-prose text-copy-16 text-gray-1000">
