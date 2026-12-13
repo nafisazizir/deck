@@ -1,0 +1,12 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/* The design layer is @nafisazizir/ziiz: the ramp, the type roles and the
+   materials. Fonts are set on <html> in app/layout.tsx; dark mode is the
+   .dark class there too. */
+@import "@nafisazizir/ziiz/theme.css";
+
+:root {
+  --radius: 0.625rem;
+}

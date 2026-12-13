@@ -1,0 +1,12 @@
+{
+	"links": [
+		{
+			"label": "deck",
+			"url": "https://t-03heg6ggv1gbo9uj8bmdau4t0-p22621.onamp.dev/"
+		}
+	],
+	"amp": {
+		"owner": "amp-orb-service",
+		"service": "deck"
+	}
+}

@@ -1,0 +1,148 @@
+import type { StudyPack } from "@/components/decks/types"
+import {
+  Accelerate,
+  Adapt,
+  Architect,
+  BaseModel,
+  Duplex,
+  ElevenAI,
+  FifteenM,
+  Intelligence,
+  Partners,
+  Question,
+  Scribe,
+  Support,
+  Welcome,
+} from "@/components/decks/elevenlabs/slides"
+
+const ref = (name: string) => `/decks/ref/elevenlabs/${name}.webp`
+const at = (s: number) =>
+  `Summit NYC · ${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`
+
+export const elevenlabsPack: StudyPack = {
+  slug: "elevenlabs",
+  name: "ElevenLabs Summit",
+  headline: ["ElevenLabs Summit", "soft colour, two-tone headlines"],
+  blurb:
+    "Mati Staniszewski's NYC keynote runs on plain white slides with large light type and colour that only ever comes from blurred orbs and gradient fields. The clones keep that restraint: translucent gray-alpha cards, two-tone titles and orbs mixed from the ramp's 700 steps.",
+  native: "light",
+  sources: [
+    {
+      label: "Mati Staniszewski, Summit NYC keynote",
+      href: "https://www.youtube.com/watch?v=c4iUBGu_bWQ",
+    },
+    { label: "elevenlabs.io", href: "https://elevenlabs.io" },
+  ],
+  traits: [
+    "Two-tone titles: Color 10, then Color 9",
+    "Colour from orbs and fields, never boxes",
+    "Translucent gray-alpha cards, no borders",
+    "Large, light-weight type",
+  ],
+  slides: [
+    {
+      id: "welcome",
+      title: "Welcome",
+      ref: ref("welcome"),
+      source: at(2),
+      note: "Keeps the left-aligned title block and date on a cream-to-peach field from amber 200 to 500 with a coral corner. Type is literal white on Heading 72 and 32, the NYC tag a bordered Label 20.",
+      Clone: Welcome,
+    },
+    {
+      id: "intelligence",
+      title: "Intelligence",
+      ref: ref("intelligence"),
+      source: at(61),
+      note: "Background is the Labs streaks shader, look atom-band. One centred section word over the indigo diagonal. The word sits on purple 1000 at Heading 56, in a .dark subtree so it stays light in both themes.",
+      Clone: Intelligence,
+    },
+    {
+      id: "question",
+      title: "How should people and AI work together?",
+      ref: ref("question"),
+      source: at(148),
+      note: "Centred Heading 48 on a plain white field, gray 900 with the emphasised words lifted to gray 1000.",
+      Clone: Question,
+    },
+    {
+      id: "duplex",
+      title: "Duplex model",
+      ref: ref("duplex"),
+      source: at(458),
+      note: "The two-tone title top-left and one large blurred orb centred. The orb layers radial gradients of blue and purple 700, mixed toward white and black, under a CSS blur.",
+      Clone: Duplex,
+    },
+    {
+      id: "scribe",
+      title: "Scribe v3 Live Medical",
+      ref: ref("scribe"),
+      source: at(624),
+      note: "Background is the Labs streaks shader, look detect-navy, mirrored. The live-call transcript floats on material-modal over the streak. Drug names are amber 200 marks with an amber 500 hairline, and the doctor's turn sits on gray-alpha 100.",
+      Clone: Scribe,
+    },
+    {
+      id: "basemodel",
+      title: "Base model to your model",
+      ref: ref("basemodel"),
+      source: at(670),
+      note: "Three numbered gray-alpha panels with SVG line art stroked in gray 1000. The captions grow from Copy 20 to Heading 32, as in the original.",
+      Clone: BaseModel,
+    },
+    {
+      id: "adapt",
+      title: "Adapt models",
+      ref: ref("adapt"),
+      source: at(746),
+      note: "A two-tone title and pill chips stacked bottom-left. Outline chips are a gray 1000 hairline, and the LLM row is filled gray 1000 on background 100.",
+      Clone: Adapt,
+    },
+    {
+      id: "15m",
+      title: "15M conversations",
+      ref: ref("15m"),
+      source: at(850),
+      note: "A violet gradient card with the figure in white Heading 72 beside a gray-alpha integrations panel. The partner logos are reduced to Label 20 names with initial marks.",
+      Clone: FifteenM,
+    },
+    {
+      id: "accelerate",
+      title: "Accelerate your business",
+      ref: ref("accelerate"),
+      source: at(870),
+      note: "Four numbered gray-alpha columns, each with a half orb clipped at its foot. The four orbs are violet, magenta, blue and citrus mixes of the 700 steps.",
+      Clone: Accelerate,
+    },
+    {
+      id: "support",
+      title: "AI Support Agent",
+      ref: ref("support"),
+      source: at(1950),
+      note: "One wide card with a Heading 56 title and a large rising orb, then three narrow cards with small orbs. The cards are gray-alpha 100 with no border.",
+      Clone: Support,
+    },
+    {
+      id: "architect",
+      title: "Architect",
+      ref: ref("architect"),
+      source: at(2030),
+      note: "Background is the Labs streaks shader, look architect-wide, mirrored (fitted to ElevenLabs' own Architect art). The chat composer floats on material-modal over the streak. File chips are red 800 and blue 700, and the send controls are gray 1000 circles.",
+      Clone: Architect,
+    },
+    {
+      id: "elevenai",
+      title: "ElevenAI",
+      ref: ref("elevenai"),
+      source: at(2182),
+      note: "Background is the Labs streaks shader, look sdr-amber. It holds the title, copy and a Listening pill, with the app window on material-modal to the right. The window keeps the sidebar, notes and chat columns at Label 12 and Copy 13.",
+      Clone: ElevenAI,
+    },
+    {
+      id: "partners",
+      title: "Partner program",
+      ref: ref("partners"),
+      source: at(2262),
+      note: "An eleven-column grid of gray-alpha tiles under the two-tone title. Each partner is a plain Label 13 wordmark instead of its logo.",
+      Clone: Partners,
+    },
+  ],
+}
