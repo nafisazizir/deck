@@ -189,7 +189,7 @@ export function DeckViewer({ slug }: { slug: string }) {
               className="h-36 shrink-0 overflow-auto rounded-xl bg-gray-100/50 px-4 py-3"
             >
               <h2 className="text-label-12 text-gray-900">Notes</h2>
-              <p className="mt-1.5 max-w-prose text-copy-16 text-gray-1000">
+              <p className="mt-1.5 max-w-prose text-copy-16 whitespace-pre-line text-gray-1000">
                 {slide.notes}
               </p>
             </section>

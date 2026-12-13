@@ -115,7 +115,9 @@ export function DeckPresenter({ slug }: { slug: string }) {
             className="flex min-h-0 flex-1 flex-col gap-2 overflow-auto rounded-lg bg-background-200 p-5"
           >
             <h2 className="text-label-12 text-gray-900">Notes</h2>
-            <p className="text-copy-24 text-gray-1000">{slide.notes}</p>
+            <p className="text-copy-24 whitespace-pre-line text-gray-1000">
+              {slide.notes}
+            </p>
           </section>
         </div>
       </div>

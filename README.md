@@ -4,6 +4,7 @@ A read-only slides app, like Google Slides or Keynote with the editing taken out
 
 | Deck | Slides | Based on |
 | --- | --- | --- |
+| Raising Adam | 20 | Nafis Riza, BrisJS, Dec 2026 |
 | How always-on agents work | 18 | Lee Robinson, Stanford CS146S, Oct 2026 |
 | Building the interaction layer for AI | 13 | Mati Staniszewski, ElevenLabs Summit NYC, Nov 2026 |
 

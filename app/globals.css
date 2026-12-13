@@ -6,6 +6,7 @@
    materials. Fonts are set on <html> in app/layout.tsx; dark mode is the
    .dark class there too. */
 @import "@nafisazizir/ziiz/theme.css";
+@import "../components/decks/raising-adam/phone/adam.css";
 
 :root {
   --radius: 0.625rem;
