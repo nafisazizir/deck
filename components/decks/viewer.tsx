@@ -3,6 +3,7 @@
 import * as React from "react"
 import Link from "next/link"
 import {
+  IconChevronLeft,
   IconNotes,
   IconPlayerPlayFilled,
   IconPresentation,
@@ -15,7 +16,6 @@ import { getDeck } from "@/components/decks/decks"
 import { EdgeFade } from "@/components/decks/edge-fade"
 import { FitStage } from "@/components/decks/fit-stage"
 import { Hint, IconButton } from "@/components/decks/icon-button"
-import { Mark } from "@/components/decks/mark"
 import { SlideCanvas } from "@/components/decks/slide-canvas"
 import { useDeckNav, useStepKeys } from "@/components/decks/use-deck-nav"
 import { useThemeKey } from "@/components/decks/use-deck-theme"
@@ -28,10 +28,12 @@ import { cn } from "@/lib/utils"
 // same slide as this one.
 //
 // Layout: no hairlines. The page is background-100, and the slide and its
-// notes sit on two rounded gray-100 panels, 8px apart. Everything else
-// keeps a 16px inset: the mark and the slide numbers share the left edge, the
-// Present button and the panels the right, and the first thumbnail starts on
-// the panel's top edge.
+// notes sit on two rounded gray-100/50 panels, 8px apart. Everything else
+// keeps a 16px inset: the Present button and the panels share the right
+// edge, and the first thumbnail starts on the panel's top edge. The header
+// reuses the filmstrip's columns: the back button (ziiz icon-xs, 24px) and
+// the slide numbers share one centred 24px column, and the title starts on
+// the thumbnails' left edge.
 export function DeckViewer({ slug }: { slug: string }) {
   const deck = getDeck(slug)!
   const total = deck.slides.length
@@ -69,17 +71,17 @@ export function DeckViewer({ slug }: { slug: string }) {
 
   return (
     <div className="flex h-dvh flex-col bg-background-100">
-      <header className="flex h-12 shrink-0 items-center gap-3 px-4">
-        <Link
-          href="/"
-          aria-label="All decks"
-          className="rounded-md outline-none focus-visible:ring-3 focus-visible:ring-gray-600/50"
+      <header className="flex h-12 shrink-0 items-center gap-2 px-4">
+        <IconButton
+          label="All decks"
+          size="icon-xs"
+          nativeButton={false}
+          render={<Link href="/" />}
         >
-          <Mark />
-        </Link>
+          <IconChevronLeft />
+        </IconButton>
         <h1 className="min-w-0 truncate text-label-14 text-gray-1000">
           {deck.title}
-          <span className="text-gray-900 max-md:hidden"> · {deck.author}</span>
         </h1>
         <div className="ms-auto flex items-center gap-1">
           <Hint label={notesOpen ? "Hide notes" : "Show notes"} shortcut="N">
@@ -139,7 +141,7 @@ export function DeckViewer({ slug }: { slug: string }) {
                   >
                     <span
                       className={cn(
-                        "w-4 shrink-0 text-end text-label-12-mono tabular-nums transition-colors",
+                        "w-6 shrink-0 text-center text-label-12-mono tabular-nums transition-colors",
                         current
                           ? "text-gray-1000"
                           : "text-gray-900 group-hover/thumb:text-gray-1000"
@@ -173,7 +175,7 @@ export function DeckViewer({ slug }: { slug: string }) {
         </ScrollArea>
 
         <main className="flex min-h-0 min-w-0 flex-1 flex-col gap-2 px-4 md:ps-0 md:pb-4">
-          <div className="flex min-h-0 flex-1 flex-col rounded-xl bg-gray-100">
+          <div className="flex min-h-0 flex-1 flex-col rounded-xl bg-gray-100/50">
             <FitStage
               className="flex-1 p-6 md:p-8"
               frameClassName="overflow-hidden rounded-lg border border-gray-alpha-400"
@@ -184,7 +186,7 @@ export function DeckViewer({ slug }: { slug: string }) {
           {notesOpen && (
             <section
               aria-label="Speaker notes"
-              className="h-36 shrink-0 overflow-auto rounded-xl bg-gray-100 px-4 py-3"
+              className="h-36 shrink-0 overflow-auto rounded-xl bg-gray-100/50 px-4 py-3"
             >
               <h2 className="text-label-12 text-gray-900">Notes</h2>
               <p className="mt-1.5 max-w-prose text-copy-16 text-gray-1000">
