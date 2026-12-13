@@ -1,14 +1,11 @@
-# Deck study
+# Decks
 
-Keynote slides from three companies, rebuilt in [ziiz](https://github.com/nafisazizir/ziiz), each shown next to the original frame it was cloned from.
+A read-only slides app, like Google Slides or Keynote with the editing taken out. Every deck is a set of React components built with [ziiz](https://github.com/nafisazizir/ziiz), so each slide works in light and dark.
 
-| Pack | Slides | Source |
+| Deck | Slides | Based on |
 | --- | --- | --- |
-| Grok Bot lecture | 18 | Lee Robinson, Stanford CS146S, Oct 2026 ([video](https://www.youtube.com/watch?v=L1OBRtfPS34), [slide transcript](https://leerob-always-on-agents.pages.dev/transcript)) |
-| Vercel Ship | 22 | Ship 26 [London](https://www.youtube.com/watch?v=T1vs9jE-EEI), [NYC](https://www.youtube.com/watch?v=w6bjGDwn4ZY), [SF](https://www.youtube.com/watch?v=mocT5tlLKG0) and [Ship 2025](https://www.youtube.com/watch?v=lNmO7fDiyuE) keynotes |
-| ElevenLabs Summit | 13 | Mati Staniszewski's [Summit NYC keynote](https://www.youtube.com/watch?v=c4iUBGu_bWQ) |
-
-Every slide uses only ziiz tokens (ramp colours, type roles and materials), so each one works in light and dark. Four ElevenLabs backgrounds are drawn by the streak shader from nafisazizir.com Labs.
+| How always-on agents work | 18 | Lee Robinson, Stanford CS146S, Oct 2026 |
+| Building the interaction layer for AI | 13 | Mati Staniszewski, ElevenLabs Summit NYC, Nov 2026 |
 
 ## Run it
 
@@ -17,14 +14,18 @@ pnpm install
 pnpm dev
 ```
 
-`/` lists the packs. `/<pack>` (`grok-bot`, `vercel-ship`, `elevenlabs`) is the viewer: ← → step through slides, 1 2 3 switch between side by side, clone and original, T flips the theme and F presents the clone fullscreen. A slide number in the hash, such as `/vercel-ship#7`, opens on that slide.
+## Using it
 
-## Layout
+- `/` lists the decks. Click one to open it.
+- `/<deck>` shows a filmstrip of every slide, the selected slide large, and its speaker notes. A slide number in the hash, such as `/grok-bot#5`, opens on that slide.
+- **Present** (P) plays the deck fullscreen. Click the right of the screen or press → to advance, the left third or ← to go back, Esc to stop.
+- **Presenter view** (S) opens a second window with the current slide, the next slide, the notes and a timer. Both windows stay on the same slide, so you can drive the talk from either one.
+- N toggles the notes, T flips light and dark.
 
-- `components/decks/<pack>/`: each pack's slides, shared parts and `pack.tsx` (titles, sources and notes).
-- `components/decks/slide-canvas.tsx`: the fixed 1280×720 stage every slide is authored on, scaled to fit.
-- `components/decks/viewer.tsx` and `index-page.tsx`: the viewer and the front page.
-- `components/labs/streaks/` and `components/shaders/layers/`: the streak shader, copied from nafisazizir.com.
-- `public/decks/ref/<pack>/`: the original frames. The ElevenLabs ones are white-balanced to remove the camera's pink cast on the stage screen.
+## Adding a deck
 
-The original frames are captures from public talks, kept here for side-by-side study. The slides belong to their companies.
+1. Write the slides as components in `components/decks/<deck>/slides.tsx`. Each one renders at `size-full` on a fixed 1280×720 stage (`components/decks/slide-canvas.tsx`), which scales to fit wherever it is shown.
+2. List them with titles and speaker notes in `components/decks/<deck>/deck.ts`.
+3. Add the deck to `components/decks/decks.ts`.
+
+Four ElevenLabs backgrounds are drawn by the streak shader in `components/labs/streaks/`, copied from nafisazizir.com Labs.

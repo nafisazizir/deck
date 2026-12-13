@@ -6,9 +6,8 @@ import "./globals.css"
 import { cn } from "@/lib/utils"
 
 export const metadata: Metadata = {
-  title: { default: "Deck study", template: "%s · Deck study" },
-  description:
-    "Keynote decks from Grok Bot, Vercel Ship and ElevenLabs, rebuilt in ziiz.",
+  title: { default: "Decks", template: "%s · Decks" },
+  description: "Slide decks built as React components with ziiz.",
   robots: { index: false, follow: false },
 }
 

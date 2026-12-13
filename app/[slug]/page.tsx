@@ -1,13 +1,13 @@
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 
-import { getPack, packs } from "@/components/decks/packs"
+import { decks, getDeck } from "@/components/decks/decks"
 import { DeckViewer } from "@/components/decks/viewer"
 
 export const dynamicParams = false
 
 export function generateStaticParams() {
-  return packs.map((p) => ({ slug: p.slug }))
+  return decks.map((d) => ({ slug: d.slug }))
 }
 
 export async function generateMetadata({
@@ -16,7 +16,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>
 }): Promise<Metadata> {
   const { slug } = await params
-  return { title: getPack(slug)?.name }
+  return { title: getDeck(slug)?.title }
 }
 
 export default async function DeckPage({
@@ -25,6 +25,6 @@ export default async function DeckPage({
   params: Promise<{ slug: string }>
 }) {
   const { slug } = await params
-  if (!getPack(slug)) notFound()
+  if (!getDeck(slug)) notFound()
   return <DeckViewer slug={slug} />
 }

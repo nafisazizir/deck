@@ -1,5 +1,5 @@
-import { DeckIndex } from "@/components/decks/index-page"
+import { DeckLibrary } from "@/components/decks/library"
 
 export default function Page() {
-  return <DeckIndex />
+  return <DeckLibrary />
 }

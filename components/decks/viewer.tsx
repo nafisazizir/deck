@@ -4,271 +4,269 @@ import * as React from "react"
 import Link from "next/link"
 import {
   IconArrowLeft,
-  IconArrowsMaximize,
   IconChevronLeft,
   IconChevronRight,
-  IconMoon,
-  IconSun,
+  IconNotes,
+  IconPlayerPlayFilled,
+  IconPresentation,
 } from "@tabler/icons-react"
 
 import { Button } from "@/components/ui/button"
-import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
-import { getPack } from "@/components/decks/packs"
+import { getDeck } from "@/components/decks/decks"
+import { FitStage } from "@/components/decks/fit-stage"
 import { SlideCanvas } from "@/components/decks/slide-canvas"
+import { ThemeButton } from "@/components/decks/theme-button"
+import { useDeckNav, useStepKeys } from "@/components/decks/use-deck-nav"
 import { useDeckTheme } from "@/components/decks/use-deck-theme"
 import { cn } from "@/lib/utils"
 
-type Mode = "compare" | "clone" | "original"
-
-const MODES: { value: Mode; label: string; key: string }[] = [
-  { value: "compare", label: "Side by side", key: "1" },
-  { value: "clone", label: "Clone", key: "2" },
-  { value: "original", label: "Original", key: "3" },
-]
-
-export function ThemeButton() {
-  const [theme, setTheme] = useDeckTheme()
-  const next = theme === "dark" ? "light" : "dark"
-  return (
-    <Button
-      variant="outline"
-      size="icon"
-      aria-label={`Switch to ${next} theme`}
-      onClick={() => setTheme(next)}
-    >
-      {theme === "dark" ? <IconSun /> : <IconMoon />}
-    </Button>
-  )
-}
-
-function pad(n: number) {
-  return String(n).padStart(2, "0")
-}
-
-// One pack, one slide at a time: the ziiz clone beside the capture it was
-// built from. Arrow keys step, 1 to 3 switch the view, T flips the theme and
-// F presents the clone fullscreen. The slide number lives in the hash so a
-// link lands on the slide it names.
+// One deck, the way a slides app opens it but with no editing: a filmstrip of
+// every slide, the selected one large, its speaker notes underneath, and two
+// ways to present. P or the Present button goes fullscreen in this window;
+// Presenter view opens a second window with notes, the next slide and a
+// timer, kept on the same slide as this one.
 export function DeckViewer({ slug }: { slug: string }) {
-  const pack = getPack(slug)!
-  const total = pack.slides.length
-  const [index, setIndex] = React.useState(0)
-  const [mode, setMode] = React.useState<Mode>("compare")
+  const deck = getDeck(slug)!
+  const total = deck.slides.length
+  const [index, go] = useDeckNav(slug, total, { hash: true })
   const [theme, setTheme] = useDeckTheme()
-  const presentRef = React.useRef<HTMLDivElement>(null)
+  const [presenting, setPresenting] = React.useState(false)
+  const [notesOpen, setNotesOpen] = React.useState(true)
   const stripRef = React.useRef<HTMLOListElement>(null)
 
-  React.useEffect(() => {
-    const fromHash = () => {
-      const n = Number(window.location.hash.slice(1))
-      if (Number.isInteger(n) && n >= 1 && n <= total) setIndex(n - 1)
-    }
-    fromHash()
-    window.addEventListener("hashchange", fromHash)
-    return () => window.removeEventListener("hashchange", fromHash)
-  }, [total])
+  const openPresenter = React.useCallback(() => {
+    window.open(
+      `/${slug}/presenter#${index + 1}`,
+      `presenter:${slug}`,
+      "popup,width=1280,height=800"
+    )
+  }, [slug, index])
 
-  const go = React.useCallback(
-    (n: number) => {
-      const next = Math.min(Math.max(n, 0), total - 1)
-      setIndex(next)
-      history.replaceState(null, "", `#${next + 1}`)
-    },
-    [total]
-  )
+  useStepKeys(index, go, total, (e: KeyboardEvent) => {
+    const k = e.key.toLowerCase()
+    if (k === "escape") setPresenting(false)
+    else if (k === "p" || k === "f" || e.key === "F5") {
+      e.preventDefault()
+      setPresenting(true)
+    } else if (k === "s") openPresenter()
+    else if (k === "n") setNotesOpen((o) => !o)
+    else if (k === "t") setTheme(theme === "dark" ? "light" : "dark")
+  })
 
   React.useEffect(() => {
     stripRef.current
       ?.querySelector<HTMLElement>(`[data-index="${index}"]`)
-      ?.scrollIntoView({
-        block: "nearest",
-        inline: "center",
-        behavior: "smooth",
-      })
+      ?.scrollIntoView({ block: "nearest", inline: "nearest" })
   }, [index])
 
-  React.useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.metaKey || e.ctrlKey || e.altKey) return
-      if (e.target instanceof HTMLElement && e.target.closest("input,textarea"))
-        return
-      if (e.key === "ArrowRight" || e.key === " " || e.key === "PageDown") {
-        e.preventDefault()
-        go(index + 1)
-      } else if (e.key === "ArrowLeft" || e.key === "PageUp") {
-        e.preventDefault()
-        go(index - 1)
-      } else if (e.key === "Home") go(0)
-      else if (e.key === "End") go(total - 1)
-      else if (e.key === "t") setTheme(theme === "dark" ? "light" : "dark")
-      else if (e.key === "f") presentRef.current?.requestFullscreen()
-      else {
-        const m = MODES.find((m) => m.key === e.key)
-        if (m) setMode(m.value)
-      }
-    }
-    window.addEventListener("keydown", onKey)
-    return () => window.removeEventListener("keydown", onKey)
-  }, [go, index, total, theme, setTheme])
-
-  const slide = pack.slides[index]
-  const Clone = slide.Clone
+  const slide = deck.slides[index]
 
   return (
-    <div className="flex min-h-screen flex-col gap-6 px-5 pt-8 pb-10 md:px-8">
-      <header className="flex flex-wrap items-center gap-x-4 gap-y-3">
+    <div className="flex h-dvh flex-col bg-background-100">
+      <header className="flex h-14 shrink-0 items-center gap-3 border-b border-gray-alpha-400 px-3">
         <Button
           variant="ghost"
-          size="sm"
+          size="icon"
+          aria-label="All decks"
+          title="All decks"
           render={<Link href="/" />}
           nativeButton={false}
         >
-          <IconArrowLeft data-icon="inline-start" />
-          Deck study
+          <IconArrowLeft />
         </Button>
-        <h1 className="text-heading-20 text-gray-1000">{pack.name}</h1>
-        <span className="text-label-14-mono text-gray-900 tabular-nums">
-          {pad(index + 1)} / {pad(total)}
-        </span>
-        <div className="ms-auto flex items-center gap-2">
-          <ToggleGroup
-            variant="outline"
-            size="sm"
-            spacing={0}
-            value={[mode]}
-            onValueChange={(v: unknown[]) => v[0] && setMode(v[0] as Mode)}
-          >
-            {MODES.map((m) => (
-              <ToggleGroupItem key={m.value} value={m.value}>
-                {m.label}
-              </ToggleGroupItem>
-            ))}
-          </ToggleGroup>
+        <div className="flex min-w-0 flex-col">
+          <h1 className="truncate text-label-14 text-gray-1000">
+            {deck.title}
+          </h1>
+          <p className="truncate text-label-12 text-gray-900">
+            {deck.author} · {deck.event}
+          </p>
+        </div>
+        <div className="ms-auto flex items-center gap-1.5">
+          <span className="me-2 hidden text-label-13-mono text-gray-900 tabular-nums sm:block">
+            {index + 1} / {total}
+          </span>
           <ThemeButton />
           <Button
-            variant="outline"
+            variant="ghost"
             size="icon"
-            aria-label="Present the clone fullscreen"
-            onClick={() => presentRef.current?.requestFullscreen()}
+            aria-label={notesOpen ? "Hide speaker notes" : "Show speaker notes"}
+            aria-pressed={notesOpen}
+            title="Speaker notes (N)"
+            onClick={() => setNotesOpen((o) => !o)}
           >
-            <IconArrowsMaximize />
+            <IconNotes />
+          </Button>
+          <Button
+            variant="outline"
+            className="hidden sm:inline-flex"
+            title="Presenter view (S)"
+            onClick={openPresenter}
+          >
+            <IconPresentation data-icon="inline-start" />
+            Presenter view
+          </Button>
+          <Button title="Present (P)" onClick={() => setPresenting(true)}>
+            <IconPlayerPlayFilled data-icon="inline-start" />
+            Present
           </Button>
         </div>
       </header>
 
-      <div
-        className={cn(
-          "grid items-start gap-4",
-          mode === "compare" ? "lg:grid-cols-2" : "mx-auto w-full max-w-6xl"
-        )}
-      >
-        {mode !== "original" && (
-          <figure className="flex flex-col gap-2">
-            <figcaption className="flex items-center gap-2 text-label-13 text-gray-900">
-              <span className="size-2 rounded-full bg-blue-700" />
-              ziiz clone · {theme}
-            </figcaption>
-            <div
-              ref={presentRef}
-              className="overflow-hidden rounded-lg border border-gray-alpha-400 [&:fullscreen]:flex [&:fullscreen]:items-center [&:fullscreen]:rounded-none [&:fullscreen]:border-0 [&:fullscreen]:bg-black"
+      <div className="flex min-h-0 flex-1 flex-col-reverse md:flex-row">
+        <ol
+          ref={stripRef}
+          aria-label="Slides"
+          className="flex shrink-0 gap-3 overflow-auto border-gray-alpha-400 p-3 max-md:border-t md:w-60 md:flex-col md:border-e"
+        >
+          {deck.slides.map((s, i) => {
+            const Thumb = s.Slide
+            const current = i === index
+            return (
+              <li key={s.id} data-index={i} className="shrink-0">
+                <button
+                  type="button"
+                  onClick={() => go(i)}
+                  aria-current={current ? "true" : undefined}
+                  aria-label={`Slide ${i + 1}: ${s.title}`}
+                  className="group/thumb flex w-36 items-start gap-2 text-start outline-none md:w-full"
+                >
+                  <span
+                    className={cn(
+                      "w-5 shrink-0 pt-0.5 text-end text-label-12-mono tabular-nums",
+                      current ? "text-gray-1000" : "text-gray-900"
+                    )}
+                  >
+                    {i + 1}
+                  </span>
+                  <div
+                    inert
+                    className={cn(
+                      "pointer-events-none min-w-0 flex-1 overflow-hidden rounded-md border transition-colors",
+                      current
+                        ? "border-blue-700 ring-2 ring-blue-700"
+                        : "border-gray-alpha-400 group-hover/thumb:border-gray-alpha-500",
+                      "group-focus-visible/thumb:ring-3 group-focus-visible/thumb:ring-gray-600/50"
+                    )}
+                  >
+                    <SlideCanvas>
+                      <Thumb />
+                    </SlideCanvas>
+                  </div>
+                </button>
+              </li>
+            )
+          })}
+        </ol>
+
+        <main className="flex min-h-0 min-w-0 flex-1 flex-col bg-background-200">
+          <div className="relative flex min-h-0 flex-1">
+            <FitStage
+              className="flex-1 p-4 md:p-8"
+              frameClassName="overflow-hidden rounded-lg border border-gray-alpha-400"
             >
-              <SlideCanvas>
-                <Clone />
-              </SlideCanvas>
-            </div>
-          </figure>
-        )}
-        {mode !== "clone" && (
-          <figure className="flex flex-col gap-2">
-            <figcaption className="flex items-center gap-2 text-label-13 text-gray-900">
-              <span className="size-2 rounded-full bg-gray-700" />
-              Original · {slide.source}
-            </figcaption>
-            <div className="overflow-hidden rounded-lg border border-gray-alpha-400 bg-black">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={slide.ref}
-                alt={`Original: ${slide.title}`}
-                className="aspect-video w-full object-contain"
-              />
-            </div>
-          </figure>
-        )}
-      </div>
-
-      <div className="flex flex-wrap items-start justify-between gap-4">
-        <div className="flex max-w-3xl flex-col gap-1">
-          <h2 className="text-heading-24 text-gray-1000">{slide.title}</h2>
-          <p className="text-copy-14 text-gray-900">{slide.note}</p>
-        </div>
-        <div className="flex gap-2">
-          <Button
-            variant="outline"
-            size="icon"
-            aria-label="Previous slide"
-            disabled={index === 0}
-            onClick={() => go(index - 1)}
-          >
-            <IconChevronLeft />
-          </Button>
-          <Button
-            variant="outline"
-            size="icon"
-            aria-label="Next slide"
-            disabled={index === total - 1}
-            onClick={() => go(index + 1)}
-          >
-            <IconChevronRight />
-          </Button>
-        </div>
-      </div>
-
-      <ol
-        ref={stripRef}
-        className="-mx-5 flex gap-3 overflow-x-auto px-5 pb-2 md:-mx-8 md:px-8"
-      >
-        {pack.slides.map((s, i) => {
-          const Thumb = s.Clone
-          return (
-            <li key={s.id} data-index={i} className="w-44 shrink-0">
-              <button
-                type="button"
-                onClick={() => go(i)}
-                aria-current={i === index ? "true" : undefined}
-                aria-label={`Slide ${i + 1}: ${s.title}`}
-                className="group/thumb flex w-full flex-col gap-1.5 text-start outline-none"
+              <slide.Slide />
+            </FitStage>
+            <div className="absolute end-3 bottom-3 flex gap-1.5">
+              <Button
+                variant="outline"
+                size="icon-sm"
+                aria-label="Previous slide"
+                disabled={index === 0}
+                onClick={() => go(index - 1)}
               >
-                <div
-                  className={cn(
-                    "pointer-events-none overflow-hidden rounded-md border transition-colors",
-                    i === index
-                      ? "border-gray-1000"
-                      : "border-gray-alpha-400 group-hover/thumb:border-gray-alpha-500",
-                    "group-focus-visible/thumb:ring-3 group-focus-visible/thumb:ring-gray-600/50"
-                  )}
-                  inert
-                >
-                  <SlideCanvas>
-                    <Thumb />
-                  </SlideCanvas>
-                </div>
-                <span
-                  className={cn(
-                    "truncate text-label-12",
-                    i === index ? "text-gray-1000" : "text-gray-900"
-                  )}
-                >
-                  {pad(i + 1)} {s.title}
-                </span>
-              </button>
-            </li>
-          )
-        })}
-      </ol>
+                <IconChevronLeft />
+              </Button>
+              <Button
+                variant="outline"
+                size="icon-sm"
+                aria-label="Next slide"
+                disabled={index === total - 1}
+                onClick={() => go(index + 1)}
+              >
+                <IconChevronRight />
+              </Button>
+            </div>
+          </div>
+          {notesOpen && (
+            <section
+              aria-label="Speaker notes"
+              className="h-36 shrink-0 overflow-auto border-t border-gray-alpha-400 bg-background-100 px-5 py-4 md:h-40"
+            >
+              <h2 className="text-label-12 text-gray-900">Speaker notes</h2>
+              <p className="mt-2 max-w-3xl text-copy-16 text-gray-1000">
+                {slide.notes}
+              </p>
+            </section>
+          )}
+        </main>
+      </div>
 
-      <p className="text-label-12 text-gray-900">
-        ← → step · 1 2 3 switch view · T theme · F present
-      </p>
+      {presenting && (
+        <Presentation
+          index={index}
+          go={go}
+          total={total}
+          onExit={() => setPresenting(false)}
+        >
+          <slide.Slide />
+        </Presentation>
+      )}
+    </div>
+  )
+}
+
+// Fullscreen slideshow. Clicking the right two thirds advances and the left
+// third goes back; Escape, or leaving fullscreen, ends it.
+function Presentation({
+  children,
+  index,
+  go,
+  total,
+  onExit,
+}: {
+  children: React.ReactNode
+  index: number
+  go: (n: number) => void
+  total: number
+  onExit: () => void
+}) {
+  const ref = React.useRef<HTMLDivElement>(null)
+  const exit = React.useRef(onExit)
+  React.useEffect(() => {
+    exit.current = onExit
+  })
+
+  // Runs once per presentation: re-running on each render would leave
+  // fullscreen in the cleanup and end the show on the first slide change.
+  React.useEffect(() => {
+    const el = ref.current
+    el?.requestFullscreen?.().catch(() => {})
+    const onChange = () => {
+      if (!document.fullscreenElement) exit.current()
+    }
+    document.addEventListener("fullscreenchange", onChange)
+    return () => {
+      document.removeEventListener("fullscreenchange", onChange)
+      if (document.fullscreenElement) document.exitFullscreen().catch(() => {})
+    }
+  }, [])
+
+  return (
+    <div
+      ref={ref}
+      role="dialog"
+      aria-label={`Presenting slide ${index + 1} of ${total}`}
+      className="group/present fixed inset-0 z-50 flex cursor-none bg-black"
+      onClick={(e) => {
+        const x = e.clientX / e.currentTarget.clientWidth
+        go(x < 1 / 3 ? index - 1 : index + 1)
+      }}
+    >
+      <FitStage className="flex-1">{children}</FitStage>
+      <span className="absolute end-4 bottom-3 text-label-12-mono text-white opacity-0 transition-opacity group-hover/present:opacity-60">
+        {index + 1} / {total} · Esc to exit
+      </span>
     </div>
   )
 }

@@ -4,9 +4,9 @@ import * as React from "react"
 
 import { cn } from "@/lib/utils"
 
-// Every slide is authored on a fixed 1280×720 stage, the size the reference
-// captures come in, so type roles and spacing can be read straight off the
-// originals. The stage scales to whatever box it is given.
+// Every slide is authored on a fixed 1280×720 stage and scales to whatever
+// width it is given, so a thumbnail and the presenter's screen render the
+// same layout.
 export const STAGE_W = 1280
 export const STAGE_H = 720
 
