@@ -83,7 +83,7 @@ export function DeckPresenter({ slug }: { slug: string }) {
         >
           <h2 className="text-label-12 text-gray-900">Current</h2>
           <FitStage
-            className="min-h-0 flex-1"
+            className="min-h-0 flex-1 justify-start"
             frameClassName="overflow-hidden rounded-lg border border-gray-alpha-400"
           >
             <slide.Slide />

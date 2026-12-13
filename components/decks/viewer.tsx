@@ -163,35 +163,38 @@ export function DeckViewer({ slug }: { slug: string }) {
         <main className="flex min-h-0 min-w-0 flex-1 flex-col">
           <div className="flex min-h-0 flex-1 flex-col bg-background-200">
             <FitStage
-              className="flex-1 px-6 pt-6 md:px-10 md:pt-10"
+              className="flex-1 p-6 md:p-8"
               frameClassName="overflow-hidden rounded-lg border border-gray-alpha-400"
+              caption={
+                <nav
+                  aria-label="Slide navigation"
+                  className="flex items-center gap-1 pt-3"
+                >
+                  <IconButton
+                    label="Previous slide"
+                    shortcut="←"
+                    disabled={index === 0}
+                    onClick={() => go(index - 1)}
+                  >
+                    <IconChevronLeft />
+                  </IconButton>
+                  <span className="px-1 text-label-13-mono text-gray-900 tabular-nums">
+                    <span className="text-gray-1000">{index + 1}</span> /{" "}
+                    {total}
+                  </span>
+                  <IconButton
+                    label="Next slide"
+                    shortcut="→"
+                    disabled={index === total - 1}
+                    onClick={() => go(index + 1)}
+                  >
+                    <IconChevronRight />
+                  </IconButton>
+                </nav>
+              }
             >
               <slide.Slide />
             </FitStage>
-            <nav
-              aria-label="Slide navigation"
-              className="flex h-14 shrink-0 items-center justify-center gap-1"
-            >
-              <IconButton
-                label="Previous slide"
-                shortcut="←"
-                disabled={index === 0}
-                onClick={() => go(index - 1)}
-              >
-                <IconChevronLeft />
-              </IconButton>
-              <span className="px-1 text-label-13-mono text-gray-900 tabular-nums">
-                <span className="text-gray-1000">{index + 1}</span> / {total}
-              </span>
-              <IconButton
-                label="Next slide"
-                shortcut="→"
-                disabled={index === total - 1}
-                onClick={() => go(index + 1)}
-              >
-                <IconChevronRight />
-              </IconButton>
-            </nav>
           </div>
           {notesOpen && (
             <section
