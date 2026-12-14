@@ -4,11 +4,13 @@ import {
   createContext,
   useContext,
   useEffect,
+  useMemo,
   useRef,
   useState,
   type ReactNode,
 } from "react"
 
+import { useSlideMotion } from "@/components/decks/use-slide-motion"
 import { cn } from "@/lib/utils"
 
 interface StageState {
@@ -22,13 +24,10 @@ const StageContext = createContext<StageState>({ playing: false, still: true })
 
 export const useStage = () => useContext(StageContext)
 
-// Below this on-screen width the slide is a filmstrip thumbnail or a cover,
-// so the phone holds its last frame instead of running a dozen loops.
-const PLAY_WIDTH = 560
-
 /**
  * Runs the figure inside it when its slide is shown large: the stage, the
- * presenter's current slide, or the deck playing fullscreen.
+ * presenter's current slide, or the deck playing fullscreen. Thumbnails hold
+ * the last frame instead of running a dozen loops.
  */
 export function Stage({
   className,
@@ -38,27 +37,8 @@ export function Stage({
   children: ReactNode
 }) {
   const ref = useRef<HTMLDivElement>(null)
-  const [state, setState] = useState<StageState>({
-    playing: false,
-    still: true,
-  })
-
-  useEffect(() => {
-    const canvas = ref.current?.closest("[data-slide-canvas]")
-    if (!canvas) return
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)")
-    const update = () => {
-      const large = canvas.getBoundingClientRect().width >= PLAY_WIDTH
-      const play = large && !reduce.matches
-      setState((s) =>
-        s.playing === play ? s : { playing: play, still: !play }
-      )
-    }
-    update()
-    const ro = new ResizeObserver(update)
-    ro.observe(canvas)
-    return () => ro.disconnect()
-  }, [])
+  const playing = useSlideMotion(ref)
+  const state = useMemo(() => ({ playing, still: !playing }), [playing])
 
   return (
     <div ref={ref} className={cn("relative", className)}>

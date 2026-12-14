@@ -9,6 +9,7 @@ import {
   type ReactNode,
 } from "react"
 
+import { Baked } from "@/components/decks/baked"
 import {
   DEVICE,
   DEVICE_SHOWN,
@@ -89,15 +90,19 @@ const useIsoLayoutEffect =
 
 const at = (step: number, n: number) => step >= n
 
+// A timeline comes back to its first frame after its last step and the rest.
+const loop = (times: readonly number[], rest: number) => times.at(-1)! + rest
+
 /* ------------------------------------------------------------------------ */
 
 // 1 text · 2 delivered · 3 typing · 4 reply · 5 reply · 6 five minutes on, the
 // island grows into his call · 7 accept pressed · 8 on the call
 // The first beat leaves a moment to read the earlier nudge.
 const PARTY = [1600, 2300, 3100, 4700, 5500, 7600, 10400, 10700] as const
+const PARTY_REST = 3800
 
 function PartyCallPhone() {
-  const step = useTimeline(PARTY, 3800)
+  const step = useTimeline(PARTY, PARTY_REST)
   const onCall = at(step, 8)
   const elapsed = useCounter(onCall)
 
@@ -170,16 +175,26 @@ function PartyCallPhone() {
 
 export function AdamPartyCall({ className }: { className?: string }) {
   return (
-    <Stage className={className}>
-      <PartyCallPhone />
-    </Stage>
+    <Baked
+      id="raising-adam/party-phone"
+      loop={loop(PARTY, PARTY_REST)}
+      themed
+      className={className}
+    >
+      <Stage className="size-full">
+        <PartyCallPhone />
+      </Stage>
+    </Baked>
   )
 }
 
 /* ------------------------------------------------------------------------ */
 
+const DEBRIEF = [900] as const
+const DEBRIEF_REST = 4600
+
 function DebriefPhone() {
-  const step = useTimeline([900], 4600)
+  const step = useTimeline(DEBRIEF, DEBRIEF_REST)
   const woke = at(step, 1)
   return (
     <PhoneStage time={null}>
@@ -196,9 +211,16 @@ function DebriefPhone() {
 
 export function AdamDebrief({ className }: { className?: string }) {
   return (
-    <Stage className={className}>
-      <DebriefPhone />
-    </Stage>
+    <Baked
+      id="raising-adam/debrief-phone"
+      loop={loop(DEBRIEF, DEBRIEF_REST)}
+      themed
+      className={className}
+    >
+      <Stage className="size-full">
+        <DebriefPhone />
+      </Stage>
+    </Baked>
   )
 }
 
@@ -207,6 +229,7 @@ export function AdamDebrief({ className }: { className?: string }) {
 // 1 typing · 2 the three photos · 3 his read on the fabrics. I answer on
 // the call, so the thread is all Adam.
 const SHIRT = [1100, 2700, 3700] as const
+const SHIRT_REST = 4200
 
 // The three linen(ish) shirts he found, as the stores photograph them.
 const SHIRTS = [
@@ -229,7 +252,7 @@ const SHIRTS = [
 
 function ShirtPhone() {
   const { playing } = useStage()
-  const step = useTimeline(SHIRT, 4200)
+  const step = useTimeline(SHIRT, SHIRT_REST)
   const elapsed = useCounter(playing, 74)
 
   const items: ThreadItem[] = [
@@ -274,9 +297,16 @@ function ShirtPhone() {
 
 export function AdamShirtCall({ className }: { className?: string }) {
   return (
-    <Stage className={className}>
-      <ShirtPhone />
-    </Stage>
+    <Baked
+      id="raising-adam/shirt-phone"
+      loop={loop(SHIRT, SHIRT_REST)}
+      themed
+      className={className}
+    >
+      <Stage className="size-full">
+        <ShirtPhone />
+      </Stage>
+    </Baked>
   )
 }
 
@@ -293,9 +323,10 @@ export function AdamShirtCall({ className }: { className?: string }) {
 const FIX = [
   700, 1900, 3300, 3900, 5100, 5600, 7400, 8000, 9000, 9600, 10800,
 ] as const
+const FIX_REST = 4200
 
 function FixPhone() {
-  const step = useTimeline(FIX, 4200)
+  const step = useTimeline(FIX, FIX_REST)
   const items: ThreadItem[] = [
     { id: "t0", kind: "time", day: "Today", time: "7:51 PM", shown: true },
     {
@@ -395,9 +426,16 @@ function FixPhone() {
 
 export function AdamFix({ className }: { className?: string }) {
   return (
-    <Stage className={className}>
-      <FixPhone />
-    </Stage>
+    <Baked
+      id="raising-adam/fix-phone"
+      loop={loop(FIX, FIX_REST)}
+      themed
+      className={className}
+    >
+      <Stage className="size-full">
+        <FixPhone />
+      </Stage>
+    </Baked>
   )
 }
 

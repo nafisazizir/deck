@@ -36,5 +36,6 @@ pnpm-debug.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# amp orb state
-/.amp/
+# amp orb state, except the services every orb runs
+/.amp/*
+!/.amp/services.yaml

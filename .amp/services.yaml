@@ -1,0 +1,8 @@
+services:
+  deck:
+    command: pnpm dev --port "$PORT"
+    health: /
+    portal:
+      url: /
+      title: Decks
+      description: Baked art by default. Add ?live to a deck's URL to run the slide code instead.

@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Orb state and scratch files.
+    ".amp/**",
   ]),
 ]);
 

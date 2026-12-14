@@ -1,5 +1,6 @@
 import * as React from "react"
 
+import { Baked } from "@/components/decks/baked"
 import { Streak, type StreakLook } from "@/components/decks/elevenlabs/streak"
 import { cn } from "@/lib/utils"
 
@@ -66,7 +67,14 @@ export function ElevenSlide({
         className={cn("absolute inset-0", field === "aurora" && "dark")}
         style={{ background: FIELDS[field] }}
       />
-      {streak && <Streak look={streak} flip={flip} />}
+      {streak && (
+        <Baked
+          id={`elevenlabs/streak-${streak}${flip ? "-flipped" : ""}`}
+          className="absolute inset-0"
+        >
+          <Streak look={streak} flip={flip} />
+        </Baked>
+      )}
       {children}
     </div>
   )

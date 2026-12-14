@@ -45,7 +45,7 @@ export function DeckViewer({ slug }: { slug: string }) {
 
   const openPresenter = React.useCallback(() => {
     window.open(
-      `/${slug}/presenter#${index + 1}`,
+      `/${slug}/presenter${location.search}#${index + 1}`,
       `presenter:${slug}`,
       "popup,width=1280,height=800"
     )

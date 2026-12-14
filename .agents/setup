@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Prepares a fresh orb for the deck: dependencies only. The dev server is
+# declared in .amp/services.yaml; `pnpm bake` uses agent-browser's Chrome and
+# the preinstalled ffmpeg, so nothing else is downloaded.
+set -euo pipefail
+
+echo "setup: pnpm install"
+time pnpm install --frozen-lockfile
+
+for tool in ffmpeg; do
+  command -v "$tool" >/dev/null || echo "setup: warning: $tool missing, pnpm bake needs it"
+done

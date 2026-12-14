@@ -15,6 +15,9 @@ const EYES =
 const EYES_BLINK =
   "M105.63 55.7L171.12 61.92L172.41 48.34L106.92 42.12ZM199.69 53.99L272.07 60.87L273.47 46.17L201.09 39.3Z"
 
+// The clock's period in adam.css, which a baked loop runs for.
+export const ADAM_LOOP = 10_000
+
 // One screen pixel and a half at full size: the frame is drawn 1280 wide.
 const STROKE = 0.45
 

@@ -30,3 +30,12 @@ pnpm dev
 3. Add the deck to `components/decks/decks.ts`.
 
 Four ElevenLabs backgrounds are drawn by the streak shader in `components/labs/streaks/`, copied from nafisazizir.com Labs.
+
+## Baked art
+
+Anything expensive on a slide, such as the streak shader, the glass dock, the scripted iPhones or the moving Adam on the cover, sits in a `Baked` box (`components/decks/baked.tsx`). The deck shows an exported still or looping video in its place, so a slide costs an image instead of a GPU pass, and thumbnails never animate. The code stays the source:
+
+- `?live` on any page, such as `/raising-adam?live#2`, renders the code instead.
+- `pnpm bake <id>` re-exports one piece of art from a running dev server (`--url`, default `http://localhost:3000`) into `public/baked/` and `components/decks/baked.json`. `pnpm bake` with no id re-exports everything. It needs Chrome and ffmpeg.
+
+`.agents/skills/deck/SKILL.md` has the full workflow, including running the deck in an Amp orb.

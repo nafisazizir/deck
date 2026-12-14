@@ -24,10 +24,11 @@ import {
   IconWorld,
 } from "@tabler/icons-react"
 
+import { Baked } from "@/components/decks/baked"
 import { Streak } from "@/components/decks/elevenlabs/streak"
 import { RECREATIONS } from "@/components/labs/streaks/recreations"
 import { cn } from "@/lib/utils"
-import { AdamLine } from "@/components/decks/raising-adam/adam"
+import { ADAM_LOOP, AdamLine } from "@/components/decks/raising-adam/adam"
 import {
   Centered,
   Frame,
@@ -48,10 +49,11 @@ import { Logo, type LogoName } from "@/components/decks/raising-adam/logos"
 
 // The blog header's Adam comes down from past the top, looking at the title
 // centred under him. His body spans x 64–365 of his 384 frame, so he shifts
-// left 8% of the width to read as centred.
+// left 8% of the width to read as centred. He is baked as a video of the
+// whole slide behind the title, so the cover runs no SVG masks.
 export function Cover() {
   return (
-    <div className="relative flex size-full flex-col items-center overflow-hidden bg-background-100 p-10 text-center">
+    <div className="relative isolate flex size-full flex-col items-center overflow-hidden bg-background-100 p-10 text-center">
       <h1 className="mt-14 text-heading-72">
         <span className="block text-gray-1000">Raising Adam</span>
         <span className="block text-gray-900">my personal agent</span>
@@ -59,7 +61,14 @@ export function Cover() {
       <p className="mt-6 text-label-20 text-gray-900">Nafis Riza</p>
       {/* Flipped, Adam rises from below and looks up at the title. His
           asterisk eyes are symmetric, so they survive the flip. */}
-      <AdamLine className="absolute inset-x-0 -bottom-16 w-full -translate-x-[8%] -scale-y-100 text-gray-1000" />
+      <Baked
+        id="raising-adam/cover-adam"
+        loop={ADAM_LOOP}
+        themed
+        className="absolute inset-0 -z-10"
+      >
+        <AdamLine className="absolute inset-x-0 -bottom-16 w-full -translate-x-[8%] -scale-y-100 text-gray-1000" />
+      </Baked>
     </div>
   )
 }
@@ -800,12 +809,14 @@ export function Lessons() {
 // squircle clip.
 export function NoApp() {
   return (
-    <div className="relative flex size-full items-center justify-center overflow-hidden [filter:opacity(1)]">
-      <Streak look="netherlands-amber" />
-      <div className="relative">
-        <Dock />
+    <Baked id="raising-adam/no-app" className="size-full">
+      <div className="relative flex size-full items-center justify-center overflow-hidden [filter:opacity(1)]">
+        <Streak look="netherlands-amber" />
+        <div className="relative">
+          <Dock />
+        </div>
       </div>
-    </div>
+    </Baked>
   )
 }
 
@@ -819,11 +830,13 @@ const GRAIN = RECREATIONS.find((r) => r.id === "netherlands-amber")!.layers
 export function Thanks() {
   return (
     <div className="dark relative size-full overflow-hidden bg-background-100">
-      <Streak
-        look="agents-pale"
-        layers={GRAIN}
-        className="brightness-[.55] grayscale"
-      />
+      <Baked id="raising-adam/thanks-streak" className="absolute inset-0">
+        <Streak
+          look="agents-pale"
+          layers={GRAIN}
+          className="brightness-[.55] grayscale"
+        />
+      </Baked>
       <div className="relative flex size-full flex-col items-center p-12">
         <h2 className="my-auto text-heading-72 text-gray-1000">Thank you</h2>
         <div className="flex items-center gap-12 text-copy-24 text-gray-900">

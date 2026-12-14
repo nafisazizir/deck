@@ -1,0 +1,91 @@
+{
+  "elevenlabs/streak-architect-wide-flipped": {
+    "kind": "image",
+    "themes": [],
+    "width": 1280,
+    "height": 720,
+    "slide": "elevenlabs/11"
+  },
+  "elevenlabs/streak-atom-band": {
+    "kind": "image",
+    "themes": [],
+    "width": 1280,
+    "height": 720,
+    "slide": "elevenlabs/2"
+  },
+  "elevenlabs/streak-detect-navy-flipped": {
+    "kind": "image",
+    "themes": [],
+    "width": 1280,
+    "height": 720,
+    "slide": "elevenlabs/5"
+  },
+  "elevenlabs/streak-sdr-amber": {
+    "kind": "image",
+    "themes": [],
+    "width": 1280,
+    "height": 720,
+    "slide": "elevenlabs/12"
+  },
+  "raising-adam/cover-adam": {
+    "kind": "video",
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "width": 1280,
+    "height": 720,
+    "slide": "raising-adam/1"
+  },
+  "raising-adam/debrief-phone": {
+    "kind": "video",
+    "themes": [],
+    "width": 544,
+    "height": 640,
+    "slide": "raising-adam/17"
+  },
+  "raising-adam/fix-phone": {
+    "kind": "video",
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "width": 544,
+    "height": 640,
+    "slide": "raising-adam/18"
+  },
+  "raising-adam/no-app": {
+    "kind": "image",
+    "themes": [],
+    "width": 1280,
+    "height": 720,
+    "slide": "raising-adam/20"
+  },
+  "raising-adam/party-phone": {
+    "kind": "video",
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "width": 544,
+    "height": 640,
+    "slide": "raising-adam/2"
+  },
+  "raising-adam/shirt-phone": {
+    "kind": "video",
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "width": 544,
+    "height": 640,
+    "slide": "raising-adam/16"
+  },
+  "raising-adam/thanks-streak": {
+    "kind": "image",
+    "themes": [],
+    "width": 1280,
+    "height": 720,
+    "slide": "raising-adam/21"
+  }
+}
