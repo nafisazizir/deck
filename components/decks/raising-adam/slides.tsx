@@ -237,14 +237,9 @@ export function FewerApps() {
           </Panel>
         ))}
       </div>
-      <Panel solid className="mt-3 h-24 flex-row items-center justify-between">
-        <span className="flex items-center gap-4 text-heading-32">
-          <Logo name="mcp" className="h-8" />
-          One MCP server
-        </span>
-        <span className="text-copy-20 text-gray-500">
-          Any agent can read all three together
-        </span>
+      <Panel solid className="mt-3 h-24 flex-row items-center gap-4">
+        <Logo name="mcp" className="h-8" />
+        <span className="text-heading-32">One MCP server</span>
       </Panel>
     </Frame>
   )
