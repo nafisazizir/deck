@@ -2,6 +2,8 @@ import * as React from "react"
 import {
   IconBarbell,
   IconBellOff,
+  IconBrandGithub,
+  IconBrandX,
   IconBox,
   IconFileText,
   IconHeartbeat,
@@ -24,14 +26,15 @@ import {
   IconWorld,
 } from "@tabler/icons-react"
 
+import { Streak } from "@/components/decks/elevenlabs/streak"
 import { cn } from "@/lib/utils"
+import { AdamLine } from "@/components/decks/raising-adam/adam"
 import {
   Centered,
   Frame,
   Node,
   Panel,
   Statement,
-  Sweep,
   Title,
 } from "@/components/decks/raising-adam/parts"
 import {
@@ -43,17 +46,21 @@ import {
 
 // Nafis Riza, "Raising Adam, my personal agent", BrisJS, December 2026.
 
+// The blog header's Adam comes down from past the top, looking at the title
+// centred under him. His body spans x 64–365 of his 384 frame, so he shifts
+// left 8% of the width to read as centred.
 export function Cover() {
   return (
-    <Sweep>
-      <h1 className="text-heading-72">
+    <div className="relative flex size-full flex-col items-center overflow-hidden bg-background-100 p-10 text-center">
+      <h1 className="mt-14 text-heading-72">
         <span className="block text-gray-1000">Raising Adam</span>
         <span className="block text-gray-900">my personal agent</span>
       </h1>
-      <p className="mt-auto text-label-20 text-gray-900">
-        Nafis Riza · BrisJS · December 14, 2026
-      </p>
-    </Sweep>
+      <p className="mt-6 text-label-20 text-gray-900">Nafis Riza</p>
+      {/* Flipped, Adam rises from below and looks up at the title. His
+          asterisk eyes are symmetric, so they survive the flip. */}
+      <AdamLine className="absolute inset-x-0 -bottom-16 w-full -translate-x-[8%] -scale-y-100 text-gray-1000" />
+    </div>
   )
 }
 
@@ -750,13 +757,29 @@ export function NoApp() {
   )
 }
 
+// "Thank you" alone in the middle, and one quiet row of where to find me.
+// The site's streak art, greyed and dimmed so it stays monochrome and the
+// contacts stay legible. It is artwork, so it sits in a .dark subtree and
+// reads the same in both themes.
 export function Thanks() {
   return (
-    <Sweep>
-      <h2 className="text-heading-72 text-gray-1000">Thank you</h2>
-      <p className="mt-auto text-label-20 text-gray-900">
-        nafisazizir.com/blogs/raising-adam · @nafisazizir
-      </p>
-    </Sweep>
+    <div className="dark relative size-full overflow-hidden bg-background-100">
+      <Streak look="agents-pale" className="brightness-[.55] grayscale" />
+      <div className="relative flex size-full flex-col items-center p-12">
+        <h2 className="my-auto text-heading-72 text-gray-1000">Thank you</h2>
+        <div className="flex items-center gap-12 text-copy-24 text-gray-900">
+          <span className="flex items-center gap-3">
+            <IconBrandX className="size-6" />
+            <IconBrandGithub className="size-6" />
+            <span className="text-gray-1000">@nafisazizir</span>
+          </span>
+          <span className="flex items-center gap-3">
+            <IconWorld className="size-6" />
+            <span className="text-gray-1000">nafisazizir.com</span>
+          </span>
+          <span>Nafis Riza</span>
+        </div>
+      </div>
+    </div>
   )
 }

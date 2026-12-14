@@ -219,7 +219,7 @@ He's still pretty basic. But a year ago he wasn't anything, and I didn't even kn
     {
       id: "thanks",
       title: "Thank you",
-      notes: `Thank you. The long write-up is on my blog. Happy to take questions, about the architecture, the voice side, or how to start your own.`,
+      notes: `Thank you. I'm @nafisazizir on X and GitHub, and the long write-up is on nafisazizir.com. Happy to take questions, about the architecture, the voice side, or how to start your own.`,
       Slide: S.Thanks,
     },
   ],

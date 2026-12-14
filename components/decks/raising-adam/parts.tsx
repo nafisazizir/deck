@@ -73,35 +73,6 @@ export function Centered({
   )
 }
 
-// The cover and closing field: Grok's soft grey sweep across a dark floor.
-// A .dark subtree keeps it dark in both themes.
-export function Sweep({
-  children,
-  className,
-}: {
-  children: React.ReactNode
-  className?: string
-}) {
-  return (
-    <div
-      className={cn(
-        "dark relative flex size-full flex-col overflow-hidden bg-background-100 p-10",
-        className
-      )}
-    >
-      <div
-        aria-hidden
-        className="absolute inset-0"
-        style={{
-          background:
-            "radial-gradient(120% 60% at 75% 95%, var(--ds-gray-alpha-500), transparent 60%), radial-gradient(80% 40% at 40% 110%, var(--ds-gray-alpha-300), transparent 70%), linear-gradient(to bottom, var(--ds-background-100), var(--ds-background-200))",
-        }}
-      />
-      <div className="relative flex flex-1 flex-col">{children}</div>
-    </div>
-  )
-}
-
 // Black statement slide: one big line top-left, a short follow-up at the
 // bottom. Stays black in both themes.
 export function Statement({
