@@ -31,9 +31,9 @@ import { cn } from "@/lib/utils"
 // notes sit on two rounded gray-100/50 panels, 8px apart. Everything else
 // keeps a 16px inset: the Present button and the panels share the right
 // edge, and the first thumbnail starts on the panel's top edge. The header
-// reuses the filmstrip's columns: the back button (ziiz icon-xs, 24px) and
-// the slide numbers share one centred 24px column, and the title starts on
-// the thumbnails' left edge.
+// reuses the filmstrip's columns: the back button (32px, like the toolbar's)
+// overhangs the slide numbers' 24px column by 4px each side so both share a
+// centre, and the title starts on the thumbnails' left edge.
 export function DeckViewer({ slug }: { slug: string }) {
   const deck = getDeck(slug)!
   const total = deck.slides.length
@@ -74,7 +74,7 @@ export function DeckViewer({ slug }: { slug: string }) {
       <header className="flex h-12 shrink-0 items-center gap-2 px-4">
         <IconButton
           label="All decks"
-          size="icon-xs"
+          className="-mx-1"
           nativeButton={false}
           render={<Link href="/" />}
         >
