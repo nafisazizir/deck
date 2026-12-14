@@ -81,11 +81,39 @@
     "height": 640,
     "slide": "raising-adam/16"
   },
-  "raising-adam/thanks-streak": {
+  "raising-adam/streak-agents-pale": {
     "kind": "image",
     "themes": [],
     "width": 1280,
     "height": 720,
     "slide": "raising-adam/21"
+  },
+  "raising-adam/streak-atom-band": {
+    "kind": "image",
+    "themes": [],
+    "width": 1280,
+    "height": 720,
+    "slide": "raising-adam/4"
+  },
+  "raising-adam/streak-detect-navy-flipped": {
+    "kind": "image",
+    "themes": [],
+    "width": 1280,
+    "height": 720,
+    "slide": "raising-adam/7"
+  },
+  "raising-adam/streak-fedramp-oxblood-flipped": {
+    "kind": "image",
+    "themes": [],
+    "width": 1280,
+    "height": 720,
+    "slide": "raising-adam/19"
+  },
+  "raising-adam/streak-sdr-oxblood": {
+    "kind": "image",
+    "themes": [],
+    "width": 1280,
+    "height": 720,
+    "slide": "raising-adam/9"
   }
 }

@@ -25,7 +25,7 @@ import {
 } from "@tabler/icons-react"
 
 import { Baked } from "@/components/decks/baked"
-import { Streak } from "@/components/decks/elevenlabs/streak"
+import { Streak, type StreakLook } from "@/components/decks/elevenlabs/streak"
 import { RECREATIONS } from "@/components/labs/streaks/recreations"
 import { cn } from "@/lib/utils"
 import { ADAM_LOOP, AdamLine } from "@/components/decks/raising-adam/adam"
@@ -73,29 +73,58 @@ export function Cover() {
   )
 }
 
+// Grok Bot's colour slides: one hue at step 700 under washes of its
+// neighbours, with white type. The field reads the dark ramp in both
+// themes, where the hues are softer, while the phone's panel follows the
+// theme, floating on it like Grok's app window. The panel is opaque
+// gray-100, the grey the phone videos were baked on.
+type Tone = "purple" | "blue" | "teal"
+
+const TONES: Record<Tone, string> = {
+  purple:
+    "radial-gradient(70% 90% at 15% 10%, var(--ds-purple-800), transparent 70%), radial-gradient(60% 80% at 60% 100%, var(--ds-pink-700), transparent 70%), var(--ds-purple-700)",
+  blue: "radial-gradient(70% 90% at 10% 0%, var(--ds-blue-800), transparent 70%), radial-gradient(60% 80% at 65% 100%, var(--ds-purple-700), transparent 70%), var(--ds-blue-700)",
+  teal: "radial-gradient(70% 90% at 15% 10%, var(--ds-teal-800), transparent 70%), radial-gradient(60% 80% at 60% 100%, var(--ds-blue-700), transparent 70%), var(--ds-teal-700)",
+}
+
+function Field({ tone }: { tone: Tone }) {
+  return (
+    <div
+      aria-hidden
+      className="dark absolute inset-0 -z-10"
+      style={{ background: TONES[tone] }}
+    />
+  )
+}
+
 // A two-tone title on the left and the blog's real iPhone on the right,
-// running off the bottom of a grey panel. The phone plays when the slide is
-// shown large and holds its last frame in thumbnails.
+// running off the bottom of a grey panel, on a colour field. The phone
+// plays when the slide is shown large and holds its last frame in
+// thumbnails.
 function PhoneSlide({
   first,
   second,
   sub,
-  dark,
+  tone,
   children,
 }: {
   first: React.ReactNode
   second?: React.ReactNode
   sub?: React.ReactNode
-  dark?: boolean
+  tone: Tone
   children: React.ReactNode
 }) {
   return (
-    <Frame className={cn("flex-row gap-12", dark && "dark")}>
+    <Frame className="isolate flex-row gap-12">
+      <Field tone={tone} />
       <div className="flex flex-1 flex-col">
-        <Title first={first} second={second} />
-        {sub && <p className="mt-auto text-copy-24 text-gray-900">{sub}</p>}
+        <h2 className="text-heading-48">
+          <span className="block text-white">{first}</span>
+          <span className="block text-white/70">{second}</span>
+        </h2>
+        {sub && <p className="mt-auto text-copy-24 text-white/70">{sub}</p>}
       </div>
-      <Panel className="w-[34rem] shrink-0 self-stretch overflow-hidden p-0">
+      <Panel className="w-[34rem] shrink-0 self-stretch overflow-hidden bg-gray-100 p-0">
         {children}
       </Panel>
     </Frame>
@@ -106,12 +135,13 @@ function PhoneSlide({
 // the phone playing the story.
 export function Party() {
   return (
-    <Frame className="flex-row gap-12">
+    <Frame className="isolate flex-row gap-12">
+      <Field tone="purple" />
       <h2 className="my-auto flex-1 text-heading-64">
-        <span className="block text-gray-1000">A party went a bit meh.</span>
-        <span className="block text-gray-900">So I texted Adam.</span>
+        <span className="block text-white">A party went a bit meh.</span>
+        <span className="block text-white/70">So I texted Adam.</span>
       </h2>
-      <Panel className="w-[34rem] shrink-0 self-stretch overflow-hidden p-0">
+      <Panel className="w-[34rem] shrink-0 self-stretch overflow-hidden bg-gray-100 p-0">
         <AdamPartyCall className="size-full" />
       </Panel>
     </Frame>
@@ -148,26 +178,68 @@ export function Adam() {
   )
 }
 
+// The orange streak's film grain, for looks with none of their own. It
+// dithers the gradients, which band once exported without it.
+const GRAIN = RECREATIONS.find((r) => r.id === "netherlands-amber")!.layers
+
+// The section and statement slides sit on one of the site's streaks, so the
+// talk has colour between its monochrome content slides. Streaks are opaque
+// artwork, so the slide is a .dark subtree and reads the same in both
+// themes; the slide inside it drops its own background. The streak is
+// dimmed, and the muted grey turns translucent white, which reads on its
+// pale bands where the grey would sink.
+function StreakSlide({
+  look,
+  flip,
+  children,
+}: {
+  look: StreakLook
+  flip?: boolean
+  children: React.ReactNode
+}) {
+  const own = RECREATIONS.find((r) => r.id === look)!.layers
+  return (
+    <div className="dark relative isolate size-full overflow-hidden bg-background-100">
+      <Baked
+        id={`raising-adam/streak-${look}${flip ? "-flipped" : ""}`}
+        className="absolute inset-0 -z-10"
+      >
+        <Streak
+          look={look}
+          flip={flip}
+          layers={own ?? GRAIN}
+          className="brightness-[.75]"
+        />
+      </Baked>
+      <div className="contents [--ds-gray-900:oklch(1_0_0/0.7)]">
+        {children}
+      </div>
+    </div>
+  )
+}
+
 const PARTS = ["How he started", "How he works", "What a year taught me"]
 
 export function Agenda() {
   return (
-    <Frame className="flex-row justify-between">
-      <h2 className="text-heading-48 text-gray-1000">Today</h2>
-      <ol className="w-[44rem] self-center border-t border-gray-1000">
-        {PARTS.map((p, i) => (
-          <li
-            key={p}
-            className="flex h-24 items-center gap-12 border-b border-gray-1000"
-          >
-            <span className="w-12 text-heading-32 text-gray-900 tabular-nums">
-              {String(i + 1).padStart(2, "0")}
-            </span>
-            <span className="text-heading-40 text-gray-1000">{p}</span>
-          </li>
-        ))}
-      </ol>
-    </Frame>
+    <StreakSlide look="atom-band">
+      <Frame className="flex-row justify-between bg-transparent">
+        <h2 className="text-heading-48 text-gray-1000">Today</h2>
+        <ol className="w-[44rem] self-center border-t border-gray-1000">
+          {PARTS.map((p, i) => (
+            <li
+              key={p}
+              className="flex h-24 items-center gap-12 border-b border-gray-1000"
+            >
+              <span className="w-12 text-heading-32 text-gray-900 tabular-nums">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <span className="text-heading-40 text-gray-1000">{p}</span>
+            </li>
+          ))}
+        </ol>
+      </Frame>
+    </StreakSlide>
   )
 }
 
@@ -257,11 +329,14 @@ export function FewerApps() {
 
 export function PlugIn() {
   return (
-    <Centered
-      first="I started judging products"
-      second="by whether I could plug them in."
-      sub="If I can't get my data out, I'm less keen to put it in."
-    />
+    <StreakSlide look="detect-navy" flip>
+      <Centered
+        first="I started judging products"
+        second="by whether I could plug them in."
+        sub="If I can't get my data out, I'm less keen to put it in."
+        className="bg-transparent"
+      />
+    </StreakSlide>
   )
 }
 
@@ -320,11 +395,14 @@ export function Unread() {
 
 export function Workarounds() {
   return (
-    <Centered
-      first="Workarounds break."
-      second="Pay for the intelligence."
-      sub="A fixed monthly budget for anything AI."
-    />
+    <StreakSlide look="sdr-oxblood">
+      <Centered
+        first="Workarounds break."
+        second="Pay for the intelligence."
+        sub="A fixed monthly budget for anything AI."
+        className="bg-transparent"
+      />
+    </StreakSlide>
   )
 }
 
@@ -383,7 +461,7 @@ function EveLockup() {
 // Centred like a title card: the lockup, one line, the one command.
 export function Eve() {
   return (
-    <div className="flex size-full flex-col items-center justify-center bg-background-100 p-10 text-center">
+    <div className="dark flex size-full flex-col items-center justify-center bg-background-100 p-10 text-center">
       <EveLockup />
       <p className="mt-14 text-heading-40 text-gray-900">
         A TypeScript framework for agents.
@@ -410,6 +488,7 @@ export function Vercel() {
     <Frame
       first="What I didn't have to build."
       second="The framework handles it."
+      className="dark"
     >
       <div className="mt-auto border-t border-gray-alpha-400">
         {SHIP.map(([feature, use]) => (
@@ -729,6 +808,7 @@ export function Phone() {
 export function Shirt() {
   return (
     <PhoneSlide
+      tone="blue"
       first="Still on the call."
       second="The photos land in the thread."
       sub="I asked for linen shirts out loud, and he answered in pictures."
@@ -760,6 +840,7 @@ export function Silence() {
 export function Fix() {
   return (
     <PhoneSlide
+      tone="teal"
       first="He fixes himself."
       second="Broken at 7:51, fixed by 7:58."
       sub="He spots the gap, fixes it, and carries on."
@@ -780,25 +861,27 @@ const LESSONS = [
 
 export function Lessons() {
   return (
-    <Frame className="flex-row justify-between">
-      <h2 className="text-heading-48">
-        <span className="block text-gray-1000">What a year</span>
-        <span className="block text-gray-900">taught me</span>
-      </h2>
-      <ol className="w-[46rem] self-center border-t border-gray-1000">
-        {LESSONS.map((l, i) => (
-          <li
-            key={l}
-            className="flex h-[4.5rem] items-center gap-10 border-b border-gray-1000"
-          >
-            <span className="w-10 text-heading-24 text-gray-900 tabular-nums">
-              {String(i + 1).padStart(2, "0")}
-            </span>
-            <span className="text-heading-32 text-gray-1000">{l}</span>
-          </li>
-        ))}
-      </ol>
-    </Frame>
+    <StreakSlide look="fedramp-oxblood" flip>
+      <Frame className="flex-row justify-between bg-transparent">
+        <h2 className="text-heading-48">
+          <span className="block text-gray-1000">What a year</span>
+          <span className="block text-gray-900">taught me</span>
+        </h2>
+        <ol className="w-[46rem] self-center border-t border-gray-1000">
+          {LESSONS.map((l, i) => (
+            <li
+              key={l}
+              className="flex h-[4.5rem] items-center gap-10 border-b border-gray-1000"
+            >
+              <span className="w-10 text-heading-24 text-gray-900 tabular-nums">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <span className="text-heading-32 text-gray-1000">{l}</span>
+            </li>
+          ))}
+        </ol>
+      </Frame>
+    </StreakSlide>
   )
 }
 
@@ -821,23 +904,10 @@ export function NoApp() {
 }
 
 // "Thank you" alone in the middle, and one quiet row of where to find me.
-// The orange streak's film grain, which the pale look has none of.
-const GRAIN = RECREATIONS.find((r) => r.id === "netherlands-amber")!.layers
-
-// The site's streak art, greyed and dimmed so it stays monochrome and the
-// contacts stay legible. It is artwork, so it sits in a .dark subtree and
-// reads the same in both themes.
 export function Thanks() {
   return (
-    <div className="dark relative size-full overflow-hidden bg-background-100">
-      <Baked id="raising-adam/thanks-streak" className="absolute inset-0">
-        <Streak
-          look="agents-pale"
-          layers={GRAIN}
-          className="brightness-[.55] grayscale"
-        />
-      </Baked>
-      <div className="relative flex size-full flex-col items-center p-12">
+    <StreakSlide look="agents-pale">
+      <div className="flex size-full flex-col items-center p-12">
         <h2 className="my-auto text-heading-72 text-gray-1000">Thank you</h2>
         <div className="flex items-center gap-12 text-copy-24 text-gray-900">
           <span className="flex items-center gap-3">
@@ -852,6 +922,6 @@ export function Thanks() {
           <span>Nafis Riza</span>
         </div>
       </div>
-    </div>
+    </StreakSlide>
   )
 }

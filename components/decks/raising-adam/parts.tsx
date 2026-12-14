@@ -5,8 +5,10 @@ import { cn } from "@/lib/utils"
 // Nafis's deck template: Grok Bot's frame (title pinned top-left, black
 // statement slides, a dark sweep for the cover) with ElevenLabs' type and
 // surfaces (two-tone titles, numbered rounded panels, centred questions).
-// Monochrome: emphasis is contrast, an inverted box or the full-contrast
-// half of a title, never a hue. Nothing here is specific to one talk.
+// Monochrome type and surfaces: emphasis is contrast, an inverted box or the
+// full-contrast half of a title, never a hue. Colour comes only from a
+// slide's field: a streak or a gradient behind it. Nothing here is specific
+// to one talk.
 //
 // Spacing scale: 40px margins on every edge, 48px from a title to its
 // content, 12px between sibling panels, 24px inside a panel.
@@ -60,13 +62,20 @@ export function Centered({
   first,
   second,
   sub,
+  className,
 }: {
   first: React.ReactNode
   second: React.ReactNode
   sub?: React.ReactNode
+  className?: string
 }) {
   return (
-    <div className="flex size-full flex-col items-center justify-center gap-10 bg-background-100 p-10 text-center">
+    <div
+      className={cn(
+        "flex size-full flex-col items-center justify-center gap-10 bg-background-100 p-10 text-center",
+        className
+      )}
+    >
       <Title first={first} second={second} className="text-heading-56" />
       {sub && <p className="text-label-20 text-gray-900">{sub}</p>}
     </div>
