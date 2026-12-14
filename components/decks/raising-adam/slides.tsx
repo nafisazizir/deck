@@ -25,6 +25,7 @@ import {
 } from "@tabler/icons-react"
 
 import { Streak } from "@/components/decks/elevenlabs/streak"
+import { RECREATIONS } from "@/components/labs/streaks/recreations"
 import { cn } from "@/lib/utils"
 import { AdamLine } from "@/components/decks/raising-adam/adam"
 import {
@@ -809,13 +810,20 @@ export function NoApp() {
 }
 
 // "Thank you" alone in the middle, and one quiet row of where to find me.
+// The orange streak's film grain, which the pale look has none of.
+const GRAIN = RECREATIONS.find((r) => r.id === "netherlands-amber")!.layers
+
 // The site's streak art, greyed and dimmed so it stays monochrome and the
 // contacts stay legible. It is artwork, so it sits in a .dark subtree and
 // reads the same in both themes.
 export function Thanks() {
   return (
     <div className="dark relative size-full overflow-hidden bg-background-100">
-      <Streak look="agents-pale" className="brightness-[.55] grayscale" />
+      <Streak
+        look="agents-pale"
+        layers={GRAIN}
+        className="brightness-[.55] grayscale"
+      />
       <div className="relative flex size-full flex-col items-center p-12">
         <h2 className="my-auto text-heading-72 text-gray-1000">Thank you</h2>
         <div className="flex items-center gap-12 text-copy-24 text-gray-900">

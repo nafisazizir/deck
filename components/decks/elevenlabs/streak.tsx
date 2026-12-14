@@ -2,6 +2,7 @@
 
 import * as React from "react"
 
+import type { LayerPreset } from "@/components/shaders/layers"
 import { RECREATIONS } from "@/components/labs/streaks/recreations"
 import {
   createStreakRenderer,
@@ -34,10 +35,13 @@ export type StreakLook = (typeof RECREATIONS)[number]["id"]
 export function Streak({
   look,
   flip,
+  layers,
   className,
 }: {
   look: StreakLook
   flip?: boolean
+  // Post layers in place of the look's own, such as another look's grain.
+  layers?: LayerPreset[]
   className?: string
 }) {
   const ref = React.useRef<HTMLCanvasElement>(null)
@@ -66,7 +70,7 @@ export function Streak({
       el.height = h
       renderer.render(el.getContext("2d")!, w, h, rec.params, {
         samples: 24,
-        layers: rec.layers,
+        layers: layers ?? rec.layers,
       })
     }
     const redraw = () => {
@@ -84,7 +88,7 @@ export function Streak({
       ro.disconnect()
       waiting.delete(redraw)
     }
-  }, [rec])
+  }, [rec, layers])
 
   return (
     <canvas
