@@ -31,7 +31,7 @@ Let that land. Then: that's Adam.`,
       title: "Adam is my personal agent",
       notes: `Adam is my personal agent. He lives in iMessage, in the same list as my friends and family.
 
-Four things to hold on to. He's quiet most of the day. He keeps an eye on my inbox, my calendar and my training. He picks up the phone, and rings me when I ask. And lately he helps fix himself.
+Four things to hold on to. He's quiet most of the day. He keeps an eye on my inbox, my calendar and my training. He picks up the phone, and rings me when I ask. And lately he improves himself: he finds his own gaps and errors, and fixes them.
 
 A year ago none of this existed. No Adam, no name, no plan to make one.`,
       Slide: S.Adam,
@@ -131,7 +131,7 @@ So when Adam learns something new, it's usually one new file. That's what made h
       title: "A feature is a plug-in",
       notes: `This is what a strong foundation buys you. Durability, sessions, sandboxes and models are already solved by eve and Vercel, so everything on top is a plug-in. Usually one tool, one channel or one subagent.
 
-Computer use is a sandbox with a browser. Spawning a coding agent is how he fixes himself. Photos, voice notes and video in and out are a few tools. Routines and reminders get set on the fly, at runtime, not in a config file. Email can be an inbox of his own. A phone number is a voice agent on ElevenLabs with one tool back into the thread. Deep research is a helper with its own context.
+Computer use is a Vercel Sandbox with a browser. Spawning a coding agent, Amp, Devin or Cursor, is how he improves himself. Photos, voice notes and video in and out are a few tools on ElevenLabs and OpenAI. Routines and reminders get set on the fly, at runtime, not in a config file. Email is an inbox of his own on Resend, or my Gmail. A phone number comes from Twilio or Photon. Deep research is a helper with its own context, and web search is Exa.
 
 None of these took a rewrite. Each one was an afternoon, because the hard parts were already underneath. That's the bet: pick the foundation carefully, then let features be cheap.`,
       Slide: S.PlugIns,
@@ -184,14 +184,14 @@ If asked: yes, there are tests and evals for when he should stay silent. Happy t
     },
     {
       id: "fix",
-      title: "He helps fix himself",
+      title: "He fixes himself",
       notes: `The newest thing he's learned changes how he grows.
 
-When Adam can't do something, or does it badly, I just tell him. He starts a session with a cloud coding agent on his own repo, keeps an eye on it, texts me if it has a question, and texts me again when there's a pull request. I read it on my phone and tell him to merge it.
+He doesn't wait to be asked any more. When something breaks, or he spots a gap or a better way to do something, he starts a cloud coding agent on his own repo, watches it, merges the fix, and carries on.
 
-He doesn't always wait for me either. If he finds something to fix, he starts the session himself, and all I see is the PR.
+This is a real thread, tidied up. I asked him to connect a Gmail account at 7:51 and the sign-in link failed. I didn't say anything. He told me it broke, put Devin on it, merged the fix, and sent me the link he owed me at 7:58.
 
-This is a real thread, tidied up. A Google account wouldn't connect at 7:51. I asked him to get Devin on it, he sent me the PR, I said merge, and the same ask worked by 7:58. The feedback loop is just a conversation now.`,
+That's the shift. I'm not filing bugs against my own agent. He finds them, and I find out when they're already fixed.`,
       Slide: S.Fix,
     },
     {

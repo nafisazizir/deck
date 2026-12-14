@@ -287,9 +287,11 @@ export function AdamShirtCall({ className }: { className?: string }) {
 // 1 typing · 2 it fails · 3 me: get Devin · 4 typing · 5 on it · 6 session
 // link · 7 later: found it · 8 the PR · 9 merge it · 10 typing · 11 merged
 // · 12 me again · 13 typing · 14 it works · 15 link
+// Adam's current model: when something breaks he doesn't wait to be asked.
+// He says what failed, starts Devin on it himself, merges the fix and picks
+// up where he left off.
 const FIX = [
-  700, 1900, 3300, 3900, 5100, 5600, 7400, 8000, 9400, 9900, 11000, 12400,
-  13000, 14000, 14500,
+  700, 1900, 3300, 3900, 5100, 5600, 7400, 8000, 9000, 9600, 10800,
 ] as const
 
 function FixPhone() {
@@ -308,30 +310,23 @@ function FixPhone() {
       id: "a0",
       kind: "text",
       from: "adam",
-      text: "couldn’t generate the sign-in link. the connection failed on my end.",
+      text: "couldn’t generate the sign-in link. something’s broken on my end.",
       shown: at(step, 2),
     },
-    {
-      id: "m1",
-      kind: "text",
-      from: "me",
-      text: "can u spin up devin to fix it pls",
-      shown: at(step, 3),
-    },
-    { id: "y1", kind: "typing", shown: step === 4 },
+    { id: "y1", kind: "typing", shown: step === 3 },
     {
       id: "a1",
       kind: "text",
       from: "adam",
-      text: "spun Devin up to track down the missing Google connector.",
-      shown: at(step, 5),
+      text: "spinning up Devin to fix it. back in a few.",
+      shown: at(step, 4),
     },
     {
       id: "l1",
       kind: "media",
       from: "adam",
       width: 240,
-      shown: at(step, 6),
+      shown: at(step, 5),
       children: (
         <LinkCard
           icon={<DevinMark size={26} />}
@@ -345,21 +340,21 @@ function FixPhone() {
       kind: "time",
       day: "Today",
       time: "7:58 PM",
-      shown: at(step, 7),
+      shown: at(step, 6),
     },
     {
       id: "a2",
       kind: "text",
       from: "adam",
-      text: "found it, the Google connector was misconfigured. live setup’s fixed, and the code fix is up for review:",
-      shown: at(step, 7),
+      text: "fixed. the Google connector was misconfigured. merged and live:",
+      shown: at(step, 6),
     },
     {
       id: "l2",
       kind: "media",
       from: "adam",
       width: 276,
-      shown: at(step, 8),
+      shown: at(step, 7),
       children: (
         <LinkCard
           image={<PullRequestCard />}
@@ -368,42 +363,20 @@ function FixPhone() {
         />
       ),
     },
+    { id: "y2", kind: "typing", shown: step === 8 },
     {
-      id: "m2",
+      id: "a3",
       kind: "text",
-      from: "me",
-      text: "can u merge it",
+      from: "adam",
+      text: "and here’s your link",
       shown: at(step, 9),
     },
-    { id: "y2", kind: "typing", shown: step === 10 },
     {
-      id: "a4",
-      kind: "text",
-      from: "adam",
-      text: "merged. live in a sec.",
-      shown: at(step, 11),
-    },
-    {
-      id: "m4",
-      kind: "text",
-      from: "me",
-      text: "connect my junk gmail",
-      shown: at(step, 12),
-    },
-    { id: "y4", kind: "typing", shown: step === 13 },
-    {
-      id: "a5",
-      kind: "text",
-      from: "adam",
-      text: "here you go",
-      shown: at(step, 14),
-    },
-    {
-      id: "l5",
+      id: "l3",
       kind: "media",
       from: "adam",
       width: 250,
-      shown: at(step, 15),
+      shown: at(step, 10),
       children: (
         <LinkCard
           title="Sign in – Google Accounts"
@@ -414,7 +387,7 @@ function FixPhone() {
   ]
 
   return (
-    <PhoneStage time={at(step, 7) ? "7:58" : "7:51"}>
+    <PhoneStage time={at(step, 6) ? "7:58" : "7:51"}>
       <Messages items={items} />
     </PhoneStage>
   )

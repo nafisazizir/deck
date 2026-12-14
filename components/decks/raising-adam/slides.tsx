@@ -1,12 +1,10 @@
 import * as React from "react"
 import {
-  IconBarbell,
   IconBellOff,
   IconBrandGithub,
   IconBrandX,
   IconBox,
   IconFileText,
-  IconHeartbeat,
   IconRun,
   IconWebhook,
   IconMessageCircle,
@@ -14,13 +12,13 @@ import {
   IconPlug,
   IconSignature,
   IconTerminal2,
-  IconDeviceDesktop,
   IconEye,
+  IconPhone,
+  IconRepeat,
+  IconDeviceDesktop,
   IconGitPullRequest,
   IconMail,
-  IconPhone,
   IconPhoto,
-  IconRepeat,
   IconSearch,
   IconTool,
   IconWorld,
@@ -43,6 +41,7 @@ import {
   AdamShirtCall,
 } from "@/components/decks/raising-adam/phone/figures"
 import { Dock } from "@/components/decks/raising-adam/dock"
+import { Logo, type LogoName } from "@/components/decks/raising-adam/logos"
 
 // Nafis Riza, "Raising Adam, my personal agent", BrisJS, December 2026.
 
@@ -93,11 +92,19 @@ function PhoneSlide({
   )
 }
 
+// The hook: a bigger two-tone title, centred down the left column, next to
+// the phone playing the story.
 export function Party() {
   return (
-    <PhoneSlide first="A party went a bit meh." second="So I texted Adam.">
-      <AdamPartyCall className="size-full" />
-    </PhoneSlide>
+    <Frame className="flex-row gap-12">
+      <h2 className="my-auto flex-1 text-heading-64">
+        <span className="block text-gray-1000">A party went a bit meh.</span>
+        <span className="block text-gray-900">So I texted Adam.</span>
+      </h2>
+      <Panel className="w-[34rem] shrink-0 self-stretch overflow-hidden p-0">
+        <AdamPartyCall className="size-full" />
+      </Panel>
+    </Frame>
   )
 }
 
@@ -106,7 +113,7 @@ const TRAITS: [string, string, React.ComponentType<{ className?: string }>][] =
     ["Quiet", "most of the day", IconBellOff],
     ["Watching", "my inbox, calendar and training", IconEye],
     ["On the phone", "picks up, and rings me", IconPhone],
-    ["Self-fixing", "opens his own pull requests", IconTool],
+    ["Self-improving", "finds his own gaps and fixes them", IconTool],
   ]
 
 export function Adam() {
@@ -208,10 +215,10 @@ export function Grew() {
   )
 }
 
-const APPS: [string, string, React.ComponentType<{ className?: string }>][] = [
-  ["Garmin", "Sleep, HRV and recovery", IconHeartbeat],
-  ["Strava", "Runs and rides", IconRun],
-  ["Hevy", "Every lift", IconBarbell],
+const APPS: [string, string, LogoName][] = [
+  ["Garmin", "Sleep, HRV and recovery", "garmin"],
+  ["Strava", "Runs and rides", "strava"],
+  ["Hevy", "Every lift", "hevy"],
 ]
 
 // Three apps that each know part of the story, joined underneath by one
@@ -220,9 +227,9 @@ export function FewerApps() {
   return (
     <Frame first="I wanted fewer apps," second="not another one.">
       <div className="mt-12 grid flex-1 grid-cols-3 gap-3">
-        {APPS.map(([name, holds, Icon]) => (
+        {APPS.map(([name, holds, logo]) => (
           <Panel key={name} className="justify-between">
-            <Icon className="size-8 text-gray-900" />
+            <Logo name={logo} className="h-8 self-start text-gray-1000" />
             <div className="flex flex-col gap-2">
               <span className="text-heading-32">{name}</span>
               <span className="text-copy-20 text-gray-900">{holds}</span>
@@ -231,7 +238,10 @@ export function FewerApps() {
         ))}
       </div>
       <Panel solid className="mt-3 h-24 flex-row items-center justify-between">
-        <span className="text-heading-32">One MCP server</span>
+        <span className="flex items-center gap-4 text-heading-32">
+          <Logo name="mcp" className="h-8" />
+          One MCP server
+        </span>
         <span className="text-copy-20 text-gray-500">
           Any agent can read all three together
         </span>
@@ -265,10 +275,10 @@ export function Unread() {
       <div className="flex flex-1 flex-col">
         <Title first="The analysis was good." second="I never read it." />
         <p className="mt-auto text-heading-32 text-gray-900">
-          <span className="text-gray-1000">
+          <span className="block text-gray-1000">
             The tool should follow how I already live.
-          </span>{" "}
-          And I already text all day.
+          </span>
+          <span className="block">And I already text all day.</span>
         </p>
       </div>
       {/* Five even rows fill the panel; the last one, where the work
@@ -529,20 +539,45 @@ export function Folder() {
   )
 }
 
-const PLUGINS: [string, string, React.ComponentType<{ className?: string }>][] =
+// Each feature's icon, and the products it plugs in, if any.
+const PLUGINS: [
+  string,
+  string,
+  React.ComponentType<{ className?: string }>,
+  LogoName[],
+][] = [
   [
-    ["Computer use", "A sandbox with its own browser", IconDeviceDesktop],
-    ["Coding agents", "Spawns one and fixes himself", IconGitPullRequest],
-    ["Media in and out", "Photos, voice notes, video", IconPhoto],
-    ["Routines", "Reminders he sets at runtime", IconRepeat],
-    ["Email", "An inbox of his own", IconMail],
-    ["A phone number", "A voice agent on ElevenLabs", IconPhone],
-    ["Deep research", "A helper with its own context", IconSearch],
-    ["Web search", "Answers with sources", IconWorld],
-  ]
+    "Computer use",
+    "A sandbox with its own browser",
+    IconDeviceDesktop,
+    ["vercel"],
+  ],
+  [
+    "Coding agents",
+    "Spawns one to fix and improve himself",
+    IconGitPullRequest,
+    ["amp", "devin", "cursor"],
+  ],
+  [
+    "Media in and out",
+    "Photos, voice notes, video",
+    IconPhoto,
+    ["elevenlabs", "openai"],
+  ],
+  ["Routines", "Reminders he sets at runtime", IconRepeat, []],
+  ["Email", "An inbox of his own", IconMail, ["resend", "gmail"]],
+  [
+    "A phone number",
+    "Calls and texts of his own",
+    IconPhone,
+    ["twilio", "photon"],
+  ],
+  ["Deep research", "A helper with its own context", IconSearch, []],
+  ["Web search", "Answers with sources", IconWorld, ["exa"]],
+]
 
-const FOUNDATION = ["eve", "Workflow SDK", "Sandbox", "AI Gateway"]
-
+// The foundation, as the marks themselves: eve, the Workflow SDK, and
+// Vercel's Sandbox and AI Gateway.
 export function PlugIns() {
   return (
     <Frame
@@ -550,9 +585,16 @@ export function PlugIns() {
       second="a feature is a plug-in."
     >
       <div className="mt-12 grid flex-1 grid-cols-4 gap-3">
-        {PLUGINS.map(([name, sub, Icon]) => (
+        {PLUGINS.map(([name, sub, Icon, marks]) => (
           <Panel key={name} className="gap-6">
-            <Icon className="size-6 text-gray-900" />
+            <div className="flex items-center justify-between">
+              <Icon className="size-6 text-gray-900" />
+              <span className="flex items-center gap-2.5 text-gray-700">
+                {marks.map((m) => (
+                  <Logo key={m} name={m} className="h-4" />
+                ))}
+              </span>
+            </div>
             <div className="flex flex-col gap-1">
               <span className="text-heading-24">{name}</span>
               <span className="text-copy-18 text-gray-900">{sub}</span>
@@ -562,10 +604,17 @@ export function PlugIns() {
       </div>
       <Panel solid className="mt-3 h-20 flex-row items-center justify-between">
         <span className="text-heading-24">The foundation</span>
-        <span className="flex gap-10 text-label-20 text-gray-500">
-          {FOUNDATION.map((f) => (
-            <span key={f}>{f}</span>
-          ))}
+        <span className="flex items-center gap-10 text-label-20">
+          <Logo name="eve" className="h-[19px]" />
+          <Logo name="workflow" className="h-[19px]" />
+          <span className="flex items-center gap-2.5">
+            <Logo name="vercel" className="h-5" />
+            Sandbox
+          </span>
+          <span className="flex items-center gap-2.5">
+            <Logo name="vercel" className="h-5" />
+            AI Gateway
+          </span>
         </span>
       </Panel>
     </Frame>
@@ -706,9 +755,9 @@ export function Silence() {
 export function Fix() {
   return (
     <PhoneSlide
-      first="He helps fix himself."
-      second="Broken at 7:51, merged by 7:58."
-      sub="The feedback loop is just a conversation."
+      first="He fixes himself."
+      second="Broken at 7:51, fixed by 7:58."
+      sub="He spots the gap, fixes it, and carries on."
     >
       <AdamFix className="size-full" />
     </PhoneSlide>
