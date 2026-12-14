@@ -9,6 +9,7 @@
 @import "../components/decks/raising-adam/phone/adam.css";
 @import "../components/decks/raising-adam/eve.css";
 @import "../components/decks/raising-adam/adam.css";
+@import "../components/decks/raising-adam/dock.css";
 
 :root {
   --radius: 0.625rem;

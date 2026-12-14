@@ -1,0 +1,46 @@
+/* The macOS 26 dock, at twice a real screenshot's measurements: icons 70,
+   18 apart, 15 in from the sides, 22 from the top and 20 from the bottom;
+   an 8px running dot 4 below its icon; corners about 30. The glass adds no
+   tint beyond a faint white frost, only a two-tone hairline edge and the blur, which is on
+   the element as Tailwind classes: the CSS pipeline drops a hand-written
+   backdrop-filter here. */
+
+.mac-dock {
+  display: flex;
+  width: max-content;
+  gap: 36px;
+  padding: 44px 30px 40px;
+  border-radius: 60px;
+  corner-shape: round;
+  background: rgb(255 255 255 / 0.14);
+  box-shadow:
+    inset 0 0 0 1.5px rgb(255 255 255 / 0.17),
+    inset 0 0 0 2px rgb(255 255 255 / 0.1);
+}
+
+.mac-dock-slot {
+  position: relative;
+}
+
+.mac-dock-icon {
+  display: block;
+  max-width: none;
+  width: 140px;
+  height: 140px;
+}
+
+.mac-dock-dot,
+.mac-dock-gap {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  width: 16px;
+  height: 16px;
+  translate: -50% 0;
+  border-radius: 50%;
+  corner-shape: round;
+}
+
+.mac-dock-dot {
+  background: rgb(168 168 168);
+}

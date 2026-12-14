@@ -34,7 +34,6 @@ import {
   Frame,
   Node,
   Panel,
-  Statement,
   Title,
 } from "@/components/decks/raising-adam/parts"
 import {
@@ -43,6 +42,7 @@ import {
   AdamPartyCall,
   AdamShirtCall,
 } from "@/components/decks/raising-adam/phone/figures"
+import { Dock } from "@/components/decks/raising-adam/dock"
 
 // Nafis Riza, "Raising Adam, my personal agent", BrisJS, December 2026.
 
@@ -748,12 +748,19 @@ export function Lessons() {
   )
 }
 
+// "Adam has no app", said with no words: a macOS dock of the three apps he
+// lives in, on one of the site's streaks for a wallpaper, which gives its
+// glass something to blur. The opacity filter makes the slide the glass's
+// backdrop root; without it Chrome skips the blur under the slide frame's
+// squircle clip.
 export function NoApp() {
   return (
-    <Statement
-      line="Adam has no app."
-      sub="No dashboard, no settings page, no login screen. The only UI is a chat thread, and sometimes a phone call."
-    />
+    <div className="relative flex size-full items-center justify-center overflow-hidden [filter:opacity(1)]">
+      <Streak look="netherlands-amber" />
+      <div className="relative">
+        <Dock />
+      </div>
+    </div>
   )
 }
 

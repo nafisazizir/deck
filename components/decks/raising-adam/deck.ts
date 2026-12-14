@@ -209,7 +209,7 @@ You don't need a plan for the whole year. You need something small you'll actual
     {
       id: "no-app",
       title: "Adam has no app",
-      notes: `The bet underneath never changed. I still haven't built an app for any of this. No dashboard, no settings page, no login screen. The only UI is a chat thread, and sometimes a phone call.
+      notes: `The bet underneath never changed. I still haven't built an app for any of this. No dashboard, no settings page, no login screen. He lives in the apps that were already on my phone: Messages most of the time, Phone when he rings me, Mail when something lands in his inbox.
 
 Everyone's talking about headless apps now. I'm glad, honestly. It means more things I can plug in.
 

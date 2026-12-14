@@ -73,23 +73,6 @@ export function Centered({
   )
 }
 
-// Black statement slide: one big line top-left, a short follow-up at the
-// bottom. Stays black in both themes.
-export function Statement({
-  line,
-  sub,
-}: {
-  line: React.ReactNode
-  sub: React.ReactNode
-}) {
-  return (
-    <div className="dark flex size-full flex-col bg-background-100 p-10">
-      <h2 className="w-[56rem] text-heading-72 text-gray-1000">{line}</h2>
-      <p className="mt-auto w-[48rem] text-copy-24 text-gray-900">{sub}</p>
-    </div>
-  )
-}
-
 // A rounded grey panel, the template's resting surface. `solid` inverts it
 // for the one thing on the slide that matters most.
 export function Panel({
