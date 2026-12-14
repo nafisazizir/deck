@@ -21,14 +21,25 @@ export function useDeckNav(
     [total]
   )
 
+  // The URL is written when the slide changes, not after every render: an
+  // effect would write #1 on the first render, before the hash is read, and
+  // Strict Mode's second pass would then read that #1 back.
+  const show = React.useCallback(
+    (next: number) => {
+      setIndex(next)
+      if (hash) history.replaceState(null, "", `#${next + 1}`)
+    },
+    [hash]
+  )
+
   React.useEffect(() => {
     const bc = new BroadcastChannel(`deck:${slug}`)
     channel.current = bc
     bc.onmessage = (e: MessageEvent<Message>) => {
-      if (e.data?.type === "go") setIndex(clamp(e.data.index))
+      if (e.data?.type === "go") show(clamp(e.data.index))
     }
     return () => bc.close()
-  }, [slug, clamp])
+  }, [slug, clamp, show])
 
   React.useEffect(() => {
     if (!hash) return
@@ -41,20 +52,16 @@ export function useDeckNav(
     return () => window.removeEventListener("hashchange", fromHash)
   }, [hash, clamp])
 
-  React.useEffect(() => {
-    if (hash) history.replaceState(null, "", `#${index + 1}`)
-  }, [hash, index])
-
   const go = React.useCallback(
     (n: number) => {
       const next = clamp(n)
-      setIndex(next)
+      show(next)
       channel.current?.postMessage({
         type: "go",
         index: next,
       } satisfies Message)
     },
-    [clamp]
+    [clamp, show]
   )
 
   return [index, go] as const
