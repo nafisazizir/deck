@@ -1,0 +1,60 @@
+/* The cover's Adam, moving as he does on the blog header (the site's
+   patterns/motion.css): one clock, --adam-t, runs 0 to 1 over a 10s loop and
+   every part is a periodic function of it, so a loop's end is its start. Parts
+   that exist only to move carry opacity 0 outside the animation, so reduced
+   motion shows the still drawing. */
+
+@property --adam-t {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@keyframes adam-clock {
+  to {
+    --adam-t: 1;
+  }
+}
+
+.adam-window,
+.adam-shut {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .adam-line {
+    animation: adam-clock 10s linear infinite;
+  }
+
+  /* A window 40 long, one per loop, entering past his left side's upper end
+     as the last one leaves his right: the route is 994.45 plus the window.
+     It is a mask's moving hole, solid out of one copy and into a dashed
+     one. */
+  .adam-window {
+    stroke-dasharray: 40 994.45;
+    stroke-dashoffset: calc(-1800 - var(--adam-t) * 1034.45);
+    opacity: 1;
+  }
+
+  /* His eyes sway along his glance, 3 across and 2 up at most, passing the
+     middle of him as the window passes under it. */
+  .adam-sway {
+    --u: mod(calc(var(--adam-t) + 0.5387), 1);
+    transform: translate(
+      calc(sin(var(--u) * 360deg) * 3px),
+      calc(sin(var(--u) * 360deg) * -2px)
+    );
+  }
+
+  /* One blink a loop, while the window is away: mabot's mid-blink lids
+     replace the eyes for 0.035 of the loop from 0.86. */
+  .adam-open {
+    opacity: calc(
+      1 - clamp(0, (0.035 - mod(calc(var(--adam-t) - 0.86), 1)) * 10000, 1)
+    );
+  }
+
+  .adam-shut {
+    opacity: clamp(0, (0.035 - mod(calc(var(--adam-t) - 0.86), 1)) * 10000, 1);
+  }
+}
