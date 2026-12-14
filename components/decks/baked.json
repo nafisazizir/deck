@@ -81,19 +81,12 @@
     "height": 640,
     "slide": "raising-adam/16"
   },
-  "raising-adam/streak-agents-pale": {
+  "raising-adam/streak-cobalt-openai": {
     "kind": "image",
     "themes": [],
     "width": 1280,
     "height": 720,
-    "slide": "raising-adam/21"
-  },
-  "raising-adam/streak-atom-band": {
-    "kind": "image",
-    "themes": [],
-    "width": 1280,
-    "height": 720,
-    "slide": "raising-adam/4"
+    "slide": "raising-adam/16"
   },
   "raising-adam/streak-detect-navy-flipped": {
     "kind": "image",
@@ -102,12 +95,26 @@
     "height": 720,
     "slide": "raising-adam/7"
   },
-  "raising-adam/streak-fedramp-oxblood-flipped": {
+  "raising-adam/streak-pink-lilac": {
     "kind": "image",
     "themes": [],
     "width": 1280,
     "height": 720,
-    "slide": "raising-adam/19"
+    "slide": "raising-adam/17"
+  },
+  "raising-adam/streak-reception-green": {
+    "kind": "image",
+    "themes": [],
+    "width": 1280,
+    "height": 720,
+    "slide": "raising-adam/18"
+  },
+  "raising-adam/streak-sdr-amber": {
+    "kind": "image",
+    "themes": [],
+    "width": 1280,
+    "height": 720,
+    "slide": "raising-adam/2"
   },
   "raising-adam/streak-sdr-oxblood": {
     "kind": "image",
@@ -115,5 +122,12 @@
     "width": 1280,
     "height": 720,
     "slide": "raising-adam/9"
+  },
+  "raising-adam/thanks-streak": {
+    "kind": "image",
+    "themes": [],
+    "width": 1280,
+    "height": 720,
+    "slide": "raising-adam/21"
   }
 }

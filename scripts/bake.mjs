@@ -182,7 +182,9 @@ async function newPage({ motion, theme = "light", clock = false }) {
 }
 
 async function open(page, href) {
-  await page.goto(url + href, { waitUntil: "networkidle" })
+  // A live streak beside a live phone can hold the main thread past
+  // Playwright's 30 s default on an orb's software GPU.
+  await page.goto(url + href, { waitUntil: "networkidle", timeout: 180_000 })
   await page.evaluate(async () => {
     await document.fonts.ready
     await Promise.all(
