@@ -808,7 +808,7 @@ export function Silence() {
     <StreakSlide look="pink-lilac" vivid>
       <Frame className="flex-row gap-12 bg-transparent">
         <div className="flex flex-1 flex-col">
-          <h2 className="text-heading-72 text-white">
+          <h2 className="text-heading-48 text-white">
             Saying nothing is a decision.
           </h2>
           <p className="mt-auto text-copy-24 text-white/70">

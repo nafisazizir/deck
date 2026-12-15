@@ -197,13 +197,19 @@ async function open(page, href) {
 
 // Hides everything drawn beside or over the Baked box and returns the box,
 // in CSS pixels, cut to the slide. Its ancestors stay, so what sits under it
-// (a panel, the slide's background) is part of the art.
+// (a panel, the slide's background) is part of the art. A `display:
+// contents` box draws nothing itself and ignores opacity, so its children
+// are hidden instead.
 function isolate(page, id) {
   return page.evaluate((id) => {
     const target = document.querySelector(`[data-bake="${CSS.escape(id)}"]`)
+    const hide = (n) =>
+      getComputedStyle(n).display === "contents"
+        ? [...n.children].forEach(hide)
+        : n.style.setProperty("opacity", "0", "important")
     for (let el = target; el.parentElement; el = el.parentElement) {
       for (const sib of el.parentElement.children) {
-        if (sib !== el) sib.style.setProperty("opacity", "0", "important")
+        if (sib !== el) hide(sib)
       }
     }
     const r = target.getBoundingClientRect()
