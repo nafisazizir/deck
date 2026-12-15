@@ -163,13 +163,13 @@ const GRAIN = RECREATIONS.find((r) => r.id === "netherlands-amber")!.layers
 // A few statement slides sit on one of the site's streaks, so the talk has
 // colour between its monochrome content slides. Streaks are opaque
 // artwork, so the slide is a .dark subtree and reads the same in both
-// themes; the slide inside it drops its own background. The streak is
-// dimmed, and the muted grey turns translucent white, which reads on its
-// pale bands where the grey would sink.
+// themes; the slide inside it drops its own background. The muted grey
+// turns translucent white, which reads on its pale bands where the grey
+// would sink.
 //
-// `vivid` is for the colour looks behind a phone: the streak stays at full
-// brightness, like the keynote's app windows on bright art, and the content
-// keeps the page theme, so the phone's panel follows it. Its type is white.
+// `vivid` is for the colour looks behind a phone: the content keeps the page
+// theme, like the keynote's app windows on bright art, so the phone's panel
+// follows it. Its type is white.
 function StreakSlide({
   look,
   flip,
@@ -197,7 +197,6 @@ function StreakSlide({
           look={look}
           flip={flip}
           layers={own ?? GRAIN}
-          className={cn(!vivid && "brightness-[.75]")}
         />
       </Baked>
       <div className="contents [--ds-gray-900:oklch(1_0_0/0.7)]">
@@ -316,7 +315,7 @@ export function FewerApps() {
 
 export function PlugIn() {
   return (
-    <StreakSlide look="detect-navy" flip>
+    <StreakSlide look="letter-sky">
       <Centered
         first="I started judging products"
         second="by whether I could plug them in."
@@ -382,7 +381,7 @@ export function Unread() {
 
 export function Workarounds() {
   return (
-    <StreakSlide look="sdr-oxblood">
+    <StreakSlide look="workshop-red">
       <Centered
         first="Workarounds break."
         second="Pay for the intelligence."
