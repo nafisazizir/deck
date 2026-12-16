@@ -155,7 +155,9 @@ function artFiles(id) {
   if (!fs.existsSync(dir)) return []
   return fs
     .readdirSync(dir)
-    .filter((f) => /^(\.(light|dark))?\.(webp|mp4)$/.test(f.slice(base.length)))
+    .filter((f) =>
+      /^(\.(light|dark))?\.(webp|jpg|mp4)$/.test(f.slice(base.length))
+    )
     .filter((f) => f.startsWith(base))
     .map((f) => path.join(dir, f))
 }
@@ -241,6 +243,8 @@ async function still(bake, theme) {
       "92",
       fileFor(bake.id, theme, "webp"),
     ])
+    // The PDF export's copy (components/decks/baked.tsx says why).
+    ffmpeg(["-i", png, "-q:v", "4", fileFor(bake.id, theme, "jpg")])
     fs.rmSync(png)
     return clip
   } finally {

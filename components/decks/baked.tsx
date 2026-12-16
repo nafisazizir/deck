@@ -3,7 +3,10 @@
 import * as React from "react"
 
 import manifest from "@/components/decks/baked.json"
-import { useSlideMotion } from "@/components/decks/use-slide-motion"
+import {
+  useSlideMotion,
+  useStillSlides,
+} from "@/components/decks/use-slide-motion"
 import { cn } from "@/lib/utils"
 
 // Heavy slide art (shaders, glass blurs, scripted phones, looping SVG) is
@@ -11,6 +14,10 @@ import { cn } from "@/lib/utils"
 // looping video, so a slide costs an <img> or a <video>, not a GPU pass or a
 // timeline per thumbnail. The code stays the source: `?live` on any page, or
 // an id missing from baked.json, renders the children instead.
+//
+// Each still also has a .jpg twin for the PDF export (StillSlides): Chrome
+// copies a JPEG into a PDF as is but re-encodes a WebP losslessly, about
+// 8 MB per full-slide still.
 
 type Entry = {
   kind: "image" | "video"
@@ -88,6 +95,7 @@ export function Baked({
   const live = useLive()
   const playing = useSlideMotion(ref)
   const dark = useDark(ref)
+  const print = useStillSlides()
   const entry = BAKED[id]
 
   if (live || !entry) {
@@ -115,7 +123,7 @@ export function Baked({
           // eslint-disable-next-line @next/next/no-img-element
           <img
             key={t ?? "any"}
-            src={file(id, t, "webp")}
+            src={file(id, t, print ? "jpg" : "webp")}
             alt=""
             width={entry.width}
             height={entry.height}
