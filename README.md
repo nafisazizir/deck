@@ -21,6 +21,7 @@ pnpm dev
 - `/<deck>` shows a filmstrip of every slide, the selected slide large, and its speaker notes. A slide number in the hash, such as `/grok-bot#5`, opens on that slide.
 - **Present** (P) plays the deck fullscreen. Click the right of the screen or press → to advance, the left third or ← to go back, Esc to stop.
 - **Presenter view** (S) opens a second window with the current slide, the next slide, the notes and a timer. Both windows stay on the same slide, so you can drive the talk from either one.
+- **Export PDF** (⌘P) prints every slide, one per page, in the current theme. Choose Save as PDF in the print dialog. Slide text stays real text you can select and search; only images and baked art are pictures. `/<deck>/print` is the page it prints.
 - N toggles the notes, T flips light and dark.
 
 ## Adding a deck

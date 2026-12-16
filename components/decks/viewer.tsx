@@ -4,6 +4,7 @@ import * as React from "react"
 import Link from "next/link"
 import {
   IconChevronLeft,
+  IconFileTypePdf,
   IconNotes,
   IconPlayerPlayFilled,
   IconPresentation,
@@ -41,6 +42,7 @@ export function DeckViewer({ slug }: { slug: string }) {
   useThemeKey()
   const [presenting, setPresenting] = React.useState(false)
   const [notesOpen, setNotesOpen] = React.useState(true)
+  const [exporting, setExporting] = React.useState(false)
   const stripRef = React.useRef<HTMLOListElement>(null)
 
   const openPresenter = React.useCallback(() => {
@@ -60,6 +62,28 @@ export function DeckViewer({ slug }: { slug: string }) {
     } else if (k === "s") openPresenter()
     else if (k === "n") setNotesOpen((o) => !o)
   })
+
+  // Export PDF loads /<deck>/print in a hidden iframe, which prints itself
+  // and posts back when the dialog closes. Cmd+P exports too, instead of
+  // printing this page's chrome.
+  React.useEffect(() => {
+    const onMessage = (e: MessageEvent) => {
+      if (e.origin === location.origin && e.data?.type === "deck-printed")
+        setExporting(false)
+    }
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "p") {
+        e.preventDefault()
+        setExporting(true)
+      }
+    }
+    window.addEventListener("message", onMessage)
+    window.addEventListener("keydown", onKey)
+    return () => {
+      window.removeEventListener("message", onMessage)
+      window.removeEventListener("keydown", onKey)
+    }
+  }, [])
 
   React.useEffect(() => {
     stripRef.current
@@ -95,6 +119,14 @@ export function DeckViewer({ slug }: { slug: string }) {
               <IconNotes />
             </Toggle>
           </Hint>
+          <IconButton
+            label="Export PDF"
+            shortcut="⌘P"
+            disabled={exporting}
+            onClick={() => setExporting(true)}
+          >
+            <IconFileTypePdf />
+          </IconButton>
           <IconButton
             label="Presenter view"
             shortcut="S"
@@ -196,6 +228,16 @@ export function DeckViewer({ slug }: { slug: string }) {
           )}
         </main>
       </div>
+
+      {exporting && (
+        <iframe
+          src={`/${slug}/print`}
+          title={`${deck.title} for print`}
+          aria-hidden
+          tabIndex={-1}
+          className="pointer-events-none fixed top-0 -left-[10000px] h-[720px] w-[1280px] border-0 opacity-0"
+        />
+      )}
 
       {presenting && (
         <Presentation
